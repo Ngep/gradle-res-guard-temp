@@ -1,0 +1,4 @@
+apk_work/
+build_archive_temp.zip
+*.jks
+*.keystore
