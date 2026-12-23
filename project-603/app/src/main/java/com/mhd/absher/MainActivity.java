@@ -362,7 +362,10 @@ public class MainActivity extends AppCompatActivity {
 							// التحقق: (1) دالة خادمية verifyLogin إن كانت مهيأة، وإلا (2) loginCode
 							// المحفوظ في عقدة المستخدم على Firebase (يعينه المسؤول، وقواعد الأمان تحميه).
 							loginButton.setEnabled(false);
-							verifyLoginCredential(userStr, passStr, secretKey, new LoginResult() {
+							final String finalUserStr = userStr;
+final String finalPassStr = passStr;
+final String finalSecretKey = secretKey;
+verifyLoginCredential(finalUserStr, finalPassStr, finalSecretKey, new LoginResult() {
 								@Override
 								public void onResult(int status) {
 									runOnUiThread(new Runnable() {
