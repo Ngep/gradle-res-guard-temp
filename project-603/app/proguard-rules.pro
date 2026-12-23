@@ -69,10 +69,42 @@
 -keep class androidx.swiperefreshlayout.widget.SwipeRefreshLayout { public *; }
 -keep public interface androidx.swiperefreshlayout.widget.SwipeRefreshLayout$OnRefreshListener { *; }
 
+# ---------- فئات التشفير والحماية: إبقاء الواجهة العامة (منع NoSuchMethodError) ----------
+# هذه الأصناف تُستدعى بكود مباشر فلا تحتاج keep وظيفياً، لكن تثبيت واجهتها العامة
+# يحمي من أي تغيير اسم/توقعت مع R8 fullMode ويجعل تتبع mapping.txt واضحاً.
+-keep class com.mhd.absher.CryptoHelper { public *; }
+-keep class com.mhd.absher.SharedAesGcmHelper { public *; }
+-keep class com.mhd.absher.PinManager { public *; }
+-keep class com.mhd.absher.SecurePrefs { public *; }
+-keep class com.mhd.absher.ServerGate { public *; }
+-keep interface com.mhd.absher.ServerGate$Callback { *; }
+-keep class com.mhd.absher.VaultKeyProvider { public *; }
+-keep class com.mhd.absher.SecureStringVault { public *; }
+-keep class com.mhd.absher.BanGuard { public *; }
+-keep class com.mhd.absher.CardKeyStore { public *; }
+-keep class com.mhd.absher.AppStringVault { public *; }
+-keep class com.mhd.absher.EncryptedStrings { public *; }
+-keep class com.mhd.absher.ThemeEngine { public *; }
+-keep class com.mhd.absher.SessionManager { public *; }
+-keep class com.mhd.absher.SessionKeepAliveHelper { public *; }
+-keep class com.mhd.absher.NetworkGuard { public *; }
+
+# ---------- معالجات النقر من XML (إن وُجدت android:onClick في أي تخطيط) ----------
+-keepclassmembers class * {
+    public void *(android.view.View);
+}
+
+# ---------- سمات لازمة لردود النداء المجهولة والأصناف الداخلية ----------
+-keepattributes EnclosingMethod,InnerClasses
+
 # ---------- Firebase ----------
-# firebase-auth و firebase-database يشنان قواعد مستهلك؛ نضيف فقط ما يلزم:
+# firebase-auth و firebase-database يشنان قواعد مستهلك؛ نضيف فوقها تثبيت
+# الواجهات العامة (دقيق: public فقط) منعاً لأي NoSuchMethodError في الاستدعاء
+# الديناميكي الداخلي — الحجم يزيد قليلاً مقابل استقرار أعلى (أولوية المشروع):
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
+-keep class com.google.firebase.auth.** { public *; }
+-keep class com.google.firebase.database.** { public *; }
 # الأنواع تُقرأ بـ getValue(Boolean.class) و String.valueOf — أنواع أساسية لا تحتاج keep.
 # لو أضفت لاحقاً نماذج POJO مع Firebase Database فأضف:
 # -keepclassmembers class com.mhd.absher.model.** { *; }

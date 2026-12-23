@@ -1,40 +1,83 @@
-name: Build Release APK
+# اسم الملف ومساره صحيحان: .github/workflows/build-release.yml
+# (تحذير: أي مسار آخر مثل .workflows/ لن يعمل — GitHub يقرأ هذا المسار حصراً)
+name: Build & Verify Release APK
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - fix/security-hardening
+    branches: [ "fix/security-hardening", "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
+    name: Build (JDK17 + Gradle Wrapper 8.13 + AGP 8.12)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Validate Gradle Wrapper (security)
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up JDK 17 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
-      - name: Setup Gradle 8.7
+      - name: Set up Gradle caching
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
 
-      - name: Generate wrapper if missing & build release
+      - name: Make gradlew executable
+        run: chmod +x project-603/gradlew
+
+      - name: Build RELEASE APK (R8 minify + shrinkResources)
         working-directory: project-603
-        run: |
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.7 --distribution-type bin
-          fi
-          chmod +x ./gradlew
-          ./gradlew assembleRelease --stacktrace
+        env:
+          # توقيع اختياري من أسرار المستودع — بدونها ينتج APK غير موقع (لا يفشل البناء)
+          ABSHER_KEYSTORE_PATH: ${{ secrets.ABSHER_KEYSTORE_PATH }}
+          ABSHER_KEYSTORE_PASSWORD: ${{ secrets.ABSHER_KEYSTORE_PASSWORD }}
+          ABSHER_KEY_ALIAS: ${{ secrets.ABSHER_KEY_ALIAS }}
+          ABSHER_KEY_PASSWORD: ${{ secrets.ABSHER_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon --stacktrace assembleRelease
 
-      - name: Upload APK artifact
+      - name: Build DEBUG APK (لتجربة logcat)
+        working-directory: project-603
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Post-build verification (APK structure + secret scan)
+        run: bash scripts/verify_release.sh
+
+      - name: Source hygiene verification (no legacy secrets / no backup files)
+        run: bash scripts/verify_source_hygiene.sh
+
+      - name: Inspect R8 mapping.txt
+        run: bash scripts/check_mapping.sh
+
+      - name: Upload release APK + mapping (Artifacts)
         uses: actions/upload-artifact@v4
         with:
-          name: absher-603-release-apk
-          path: project-603/app/build/outputs/apk/release/*.apk
+          name: absher-release-${{ github.run_number }}
+          if-no-files-found: error
+          path: |
+            project-603/app/build/outputs/apk/release/*.apk
+            project-603/app/build/outputs/mapping/release/mapping.txt
+            project-603/app/build/outputs/mapping/release/configuration.txt
+
+      - name: Upload debug APK (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: absher-debug-${{ github.run_number }}
+          if-no-files-found: error
+          path: project-603/app/build/outputs/apk/debug/*.apk

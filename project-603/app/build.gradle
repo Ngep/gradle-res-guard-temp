@@ -25,12 +25,31 @@ android {
         vectorDrawables.useSupportLibrary true
     }
 
+    // ===== توقيع الإصدار من متغيرات بيئة/أسرار CI — لا keystore في المستودع أبداً =====
+    // ABSHER_KEYSTORE_PATH / ABSHER_KEYSTORE_PASSWORD / ABSHER_KEY_ALIAS / ABSHER_KEY_PASSWORD
+    def ksPath = System.getenv("ABSHER_KEYSTORE_PATH")
+    def hasSigning = (ksPath != null && !ksPath.isEmpty() && file(ksPath).exists())
+    signingConfigs {
+        release {
+            if (hasSigning) {
+                storeFile file(ksPath)
+                storePassword System.getenv("ABSHER_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ABSHER_KEY_ALIAS")
+                keyPassword System.getenv("ABSHER_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             // ===== R8: تقليص + تشويش الموارد والكود =====
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasSigning) {
+                signingConfig signingConfigs.release
+            }
+            // بدون أسرار توقيع: يُنتج app-release-unsigned.apk (يوقَّع لاحقاً أو يُثبَّت كتجربة)
         }
         debug {
             minifyEnabled false
@@ -39,6 +58,10 @@ android {
     buildFeatures {
         viewBinding true
         buildConfig true
+    }
+    androidResources {
+        // منع ضغط ملفات GIF الكبيرة في assets (يمنع تلفها/بطء فكها بعد التحسين)
+        noCompress 'gif'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

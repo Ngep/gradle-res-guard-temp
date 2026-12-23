@@ -1,4 +1,30 @@
-apk_work/
-build_archive_temp.zip
+# ===== مخرجات بناء =====
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+build/
+.gradle/
+local.properties
+captures/
+*.hprof
+
+# ===== أسرار وتوقيع — لا تُرفع أبداً =====
 *.jks
 *.keystore
+*.p12
+keystore_base64.txt
+nafath_db.json
+google-services.json
+project-603/app/google-services.json
+secrets.properties
+keystore.properties
+
+# ===== نسخ مكررة بأسماء عربية — مصدر ازدواجية/تسريب، تُمنع هنا =====
+مشروع 603/
+بيانات المشروع 603/
+فايربيس/
+*.zip
+apk_work/
+build_archive_temp.zip
