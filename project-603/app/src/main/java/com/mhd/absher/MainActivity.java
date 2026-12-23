@@ -159,10 +159,10 @@ public class MainActivity extends AppCompatActivity {
 		final android.content.SharedPreferences spUserData = getSharedPreferences("userData", MODE_PRIVATE);
 		final android.content.SharedPreferences spUserSession = getSharedPreferences("user_session", MODE_PRIVATE);
 		
-		String secretKey = CryptoHelper.decryptOrLegacy(spUserPrefs.getString("userSecretId", ""));
-		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decryptOrLegacy(spUserSession.getString("saved_secret_key", ""));
-		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decryptOrLegacy(spUserData.getString("secretKey", ""));
-		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decryptOrLegacy(spUserData.getString("userKey", ""));
+		final String[] secretKeyRef = new String[] { CryptoHelper.decryptOrLegacy(spUserPrefs.getString("userSecretId", "")) };
+		if (secretKeyRef[0] == null || secretKeyRef[0].isEmpty()) secretKeyRef[0] = CryptoHelper.decryptOrLegacy(spUserSession.getString("saved_secret_key", ""));
+		if (secretKeyRef[0] == null || secretKeyRef[0].isEmpty()) secretKeyRef[0] = CryptoHelper.decryptOrLegacy(spUserData.getString("secretKey", ""));
+		if (secretKeyRef[0] == null || secretKeyRef[0].isEmpty()) secretKeyRef[0] = CryptoHelper.decryptOrLegacy(spUserData.getString("userKey", ""));
 		
 		String savedId = CryptoHelper.decryptOrLegacy(spUserData.getString("idNumber", ""));
 		if (savedId == null || savedId.isEmpty()) savedId = CryptoHelper.decryptOrLegacy(spUserPrefs.getString("saved_id_number", ""));
@@ -170,11 +170,11 @@ public class MainActivity extends AppCompatActivity {
 		
 		final String[] activeId = new String[]{savedId != null ? savedId : ""};
 		
-		if (secretKey != null && !secretKey.isEmpty()) {
+		if (secretKeyRef[0] != null && !secretKeyRef[0].isEmpty()) {
 			try {
 				com.google.firebase.database.DatabaseReference dbRefLogin =
 				com.google.firebase.database.FirebaseDatabase.getInstance("https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app")
-				.getReference("userData").child(secretKey);
+				.getReference("userData").child(secretKeyRef[0]);
 				
 				dbRefLogin.addValueEventListener(new com.google.firebase.database.ValueEventListener() {
 					@Override
@@ -362,10 +362,7 @@ public class MainActivity extends AppCompatActivity {
 							// التحقق: (1) دالة خادمية verifyLogin إن كانت مهيأة، وإلا (2) loginCode
 							// المحفوظ في عقدة المستخدم على Firebase (يعينه المسؤول، وقواعد الأمان تحميه).
 							loginButton.setEnabled(false);
-							final String finalUserStr = userStr;
-final String finalPassStr = passStr;
-final String finalSecretKey = secretKey;
-verifyLoginCredential(finalUserStr, finalPassStr, finalSecretKey, new LoginResult() {
+verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 								@Override
 								public void onResult(int status) {
 									runOnUiThread(new Runnable() {
