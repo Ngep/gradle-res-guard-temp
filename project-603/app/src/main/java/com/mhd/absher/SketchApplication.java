@@ -5,9 +5,23 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Process;
 import android.util.Log;
+
 import com.google.android.material.color.DynamicColors;
 
+/**
+ * نقطة دخول التطبيق — بعد التحصين.
+ *
+ * - DebugActivity و SketchLogger نُقلا إلى مجموعة المصدر debug (app/src/debug):
+ *   لا يدخلان حزمة الإصدار إطلاقاً (كان SketchLogger يبث كامل logcat عبر intent
+ *   غير محمي "pro.sketchware.ACTION_NEW_DEBUG_LOG" في كل النسخ).
+ * - في release: لا يُثبَّت معالج انهيار مخصص (سلوك النظام الافتراضي أفضل من
+ *   تسريب تتبعات الأخطاء للمستخدم)، ولا يوجد أي بث للسجلات.
+ * - في debug: نفس سلوك Sketchware الأصلي (شاشة الانهيار + بث السجلات) لكن
+ *   باستدعاء انعكاس آمن حتى يُترجم المصدر في الحالتين.
+ */
 public class SketchApplication extends Application {
+
+    private static final String TAG = "SketchApplication";
 
     private static Context mApplicationContext;
 
@@ -20,20 +34,59 @@ public class SketchApplication extends Application {
         mApplicationContext = getApplicationContext();
         DynamicColors.applyToActivitiesIfAvailable(this);
 
+        // تهيئة Firebase الآمنة: إن فشلت التهيئة (مثلاً google_app_id ناقص)
+        // نكمل بدل الانهيار — الشاشات تعالج غياب Firebase برسائل مضبوطة.
+        try {
+            com.google.firebase.FirebaseApp.initializeApp(this);
+        } catch (Throwable t) {
+            Log.e(TAG, "Firebase init failed; continuing without it", t);
+        }
+
+        if (BuildConfig.DEBUG) {
+            installDebugCrashHandler();
+            invokeSketchLogger("startLogging");
+        }
+
+        super.onCreate();
+    }
+
+    /** معالج انهيار نسخة التجربة فقط: يعرض الأثر في DebugActivity (موجودة في src/debug حصراً). */
+    private void installDebugCrashHandler() {
         Thread.setDefaultUncaughtExceptionHandler(
                 new Thread.UncaughtExceptionHandler() {
                     @Override
                     public void uncaughtException(Thread thread, Throwable throwable) {
-                        Intent intent = new Intent(getApplicationContext(), DebugActivity.class);
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        intent.putExtra("error", Log.getStackTraceString(throwable));
-                        startActivity(intent);
-                        SketchLogger.broadcastLog(Log.getStackTraceString(throwable));
-                    Process.killProcess(Process.myPid());
-                        System.exit(1);
+                        try {
+                            String trace = Log.getStackTraceString(throwable);
+                            // استدعاء انعكاس آمن: الصنف موجود في src/debug فقط
+                            Intent intent = new Intent();
+                            intent.setClassName(getApplicationContext(), "com.mhd.absher.DebugActivity");
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            intent.putExtra("error", trace);
+                            startActivity(intent);
+                            invokeSketchLoggerWithArg("broadcastLog", trace);
+                        } catch (Throwable ignored) {
+                        } finally {
+                            Process.killProcess(Process.myPid());
+                            System.exit(1);
+                        }
                     }
                 });
-        SketchLogger.startLogging();
-        super.onCreate();
+    }
+
+    private void invokeSketchLogger(String method) {
+        try {
+            Class<?> cls = Class.forName("com.mhd.absher.SketchLogger");
+            cls.getMethod(method).invoke(null);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void invokeSketchLoggerWithArg(String method, String arg) {
+        try {
+            Class<?> cls = Class.forName("com.mhd.absher.SketchLogger");
+            cls.getMethod(method, String.class).invoke(null, arg);
+        } catch (Throwable ignored) {
+        }
     }
 }

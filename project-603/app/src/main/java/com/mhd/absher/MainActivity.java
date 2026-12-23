@@ -159,14 +159,14 @@ public class MainActivity extends AppCompatActivity {
 		final android.content.SharedPreferences spUserData = getSharedPreferences("userData", MODE_PRIVATE);
 		final android.content.SharedPreferences spUserSession = getSharedPreferences("user_session", MODE_PRIVATE);
 		
-		String secretKey = CryptoHelper.decrypt(spUserPrefs.getString("userSecretId", ""));
-		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decrypt(spUserSession.getString("saved_secret_key", ""));
-		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decrypt(spUserData.getString("secretKey", ""));
-		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decrypt(spUserData.getString("userKey", ""));
+		String secretKey = CryptoHelper.decryptOrLegacy(spUserPrefs.getString("userSecretId", ""));
+		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decryptOrLegacy(spUserSession.getString("saved_secret_key", ""));
+		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decryptOrLegacy(spUserData.getString("secretKey", ""));
+		if (secretKey == null || secretKey.isEmpty()) secretKey = CryptoHelper.decryptOrLegacy(spUserData.getString("userKey", ""));
 		
-		String savedId = CryptoHelper.decrypt(spUserData.getString("idNumber", ""));
-		if (savedId == null || savedId.isEmpty()) savedId = CryptoHelper.decrypt(spUserPrefs.getString("saved_id_number", ""));
-		if (savedId == null || savedId.isEmpty()) savedId = CryptoHelper.decrypt(spUserSession.getString("saved_id_number", ""));
+		String savedId = CryptoHelper.decryptOrLegacy(spUserData.getString("idNumber", ""));
+		if (savedId == null || savedId.isEmpty()) savedId = CryptoHelper.decryptOrLegacy(spUserPrefs.getString("saved_id_number", ""));
+		if (savedId == null || savedId.isEmpty()) savedId = CryptoHelper.decryptOrLegacy(spUserSession.getString("saved_id_number", ""));
 		
 		final String[] activeId = new String[]{savedId != null ? savedId : ""};
 		
@@ -184,16 +184,19 @@ public class MainActivity extends AppCompatActivity {
 								Object val = snapshot.child("idNumber").getValue();
 								if (val != null) {
 									String rawId = String.valueOf(val);
-									String liveId = CryptoHelper.decrypt(rawId);
+									String liveId = CryptoHelper.decryptOrLegacy(rawId);
 									if (liveId == null || liveId.isEmpty()) {
 										liveId = rawId;
 									}
 									activeId[0] = liveId;
 									
 									String encId = CryptoHelper.encrypt(liveId);
-									spUserPrefs.edit().putString("saved_id_number", encId).apply();
-									spUserData.edit().putString("idNumber", encId).apply();
-									spUserSession.edit().putString("saved_id_number", encId).apply();
+										// التحصين: تشفير صارم — null عند الفشل: لا نخزن نصاً صريحاً أبداً
+										if (encId != null && !encId.isEmpty()) {
+											spUserPrefs.edit().putString("saved_id_number", encId).apply();
+											spUserData.edit().putString("idNumber", encId).apply();
+											spUserSession.edit().putString("saved_id_number", encId).apply();
+										}
 								}
 							}
 						} catch (Exception e) {}
@@ -354,7 +357,19 @@ public class MainActivity extends AppCompatActivity {
 						String userStr = userEdit.getText().toString().trim();
 						String passStr = passEdit.getText().toString().trim();
 						
-						if (userStr.equals(activeId[0]) && passStr.equals("Aa123456")) {
+						if (userStr.equals(activeId[0]) && !passStr.isEmpty()) {
+							// التحصين: أُزيلت كلمة المرور الثابتة التي كانت ملتزمة هنا نهائياً من المصدر.
+							// التحقق: (1) دالة خادمية verifyLogin إن كانت مهيأة، وإلا (2) loginCode
+							// المحفوظ في عقدة المستخدم على Firebase (يعينه المسؤول، وقواعد الأمان تحميه).
+							loginButton.setEnabled(false);
+							verifyLoginCredential(userStr, passStr, secretKey, new LoginResult() {
+								@Override
+								public void onResult(int status) {
+									runOnUiThread(new Runnable() {
+										@Override
+										public void run() {
+											loginButton.setEnabled(true);
+											if (status == LOGIN_OK) {
 							errorText.setText("");
 							
 							android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
@@ -422,7 +437,7 @@ public class MainActivity extends AppCompatActivity {
 								}
 							}
 							
-							final int codeInt = 1000 + new java.util.Random().nextInt(9000);
+							final int codeInt = 1000 + new java.security.SecureRandom().nextInt(9000); // التحصين: مولد آمن بدل Random
 							final boolean rememberMe = cbRemember != null && cbRemember.isChecked();
 							
 							new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
@@ -439,8 +454,19 @@ public class MainActivity extends AppCompatActivity {
 								}
 							}, 3500);
 							
+											} else if (status == LOGIN_NO_CODE) {
+												errorText.setText("لم يتم تعيين رمز دخول لهذا الحساب، راجع إدارة النظام");
+											} else if (status == LOGIN_NET) {
+												errorText.setText("تعذر التحقق من بيانات الدخول، تحقق من الاتصال وحاول مجدداً");
+											} else {
+												errorText.setText("خطأ في اسم المستخدم أو كلمة المرور");
+											}
+										}
+									});
+								}
+							});
 						} else {
-							errorText.setText(CryptoHelper.decrypt(CryptoHelper.encrypt("خطأ في اسم المستخدم أو كلمة المرور")));
+							errorText.setText("خطأ في اسم المستخدم أو كلمة المرور");
 						}
 					} catch (Exception e) {}
 				}
@@ -449,4 +475,82 @@ public class MainActivity extends AppCompatActivity {
 		
 	}
 	
-}
+
+	// ============================================================================
+	// التحصين: التحقق من بيانات الدخول بدون أي سر ملتزم في الكود
+	// ============================================================================
+	private static final int LOGIN_OK = 0;
+	private static final int LOGIN_WRONG = 1;
+	private static final int LOGIN_NO_CODE = 2;
+	private static final int LOGIN_NET = 3;
+
+	private interface LoginResult {
+		void onResult(int status);
+	}
+
+	private void verifyLoginCredential(final String user, final String pass,
+			final String secretKey, final LoginResult cb) {
+		if (ServerGate.isConfigured(this)) {
+			ServerGate.verifyLogin(this, secretKey.isEmpty() ? user : secretKey, pass,
+					new ServerGate.Callback() {
+						@Override
+						public void onResult(boolean ok, boolean available) {
+							if (available) {
+								cb.onResult(ok ? LOGIN_OK : LOGIN_WRONG);
+							} else {
+								verifyLoginViaDatabase(pass, secretKey, cb);
+							}
+						}
+					});
+		} else {
+			verifyLoginViaDatabase(pass, secretKey, cb);
+		}
+	}
+
+	private void verifyLoginViaDatabase(final String pass, final String secretKey, final LoginResult cb) {
+		try {
+			if (secretKey == null || secretKey.isEmpty()) {
+				cb.onResult(LOGIN_NO_CODE);
+				return;
+			}
+			if (com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser() == null) {
+				cb.onResult(LOGIN_NET);
+				return;
+			}
+			String dbUrl;
+			try {
+				dbUrl = getString(R.string.firebase_database_url);
+			} catch (Throwable t) {
+				dbUrl = "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app";
+			}
+			com.google.firebase.database.FirebaseDatabase.getInstance(dbUrl)
+					.getReference("userData").child(secretKey).child("loginCode")
+					.addListenerForSingleValueEvent(new com.google.firebase.database.ValueEventListener() {
+						@Override
+						public void onDataChange(com.google.firebase.database.DataSnapshot snapshot) {
+							Object v = snapshot.getValue();
+							if (v == null) {
+								cb.onResult(LOGIN_NO_CODE);
+								return;
+							}
+							cb.onResult(constantTimeEquals(pass, String.valueOf(v)) ? LOGIN_OK : LOGIN_WRONG);
+						}
+
+						@Override
+						public void onCancelled(com.google.firebase.database.DatabaseError error) {
+							cb.onResult(LOGIN_NET);
+						}
+					});
+		} catch (Throwable t) {
+			cb.onResult(LOGIN_NET);
+		}
+	}
+
+	private static boolean constantTimeEquals(String a, String b) {
+		if (a == null || b == null) return false;
+		if (a.length() != b.length()) return false;
+		int diff = 0;
+		for (int i = 0; i < a.length(); i++) diff |= a.charAt(i) ^ b.charAt(i);
+		return diff == 0;
+	}
+}

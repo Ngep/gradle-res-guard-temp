@@ -111,7 +111,7 @@
 							android:layout_width="wrap_content"
 							android:layout_height="wrap_content"
 							android:paddingTop="3dp"
-							android:text="رقم الهوية 2467216608"
+							android:text="رقم الهوية 0000000000"
 							android:textSize="13sp"
 							android:textColor="#5C6268" />
 					</LinearLayout>

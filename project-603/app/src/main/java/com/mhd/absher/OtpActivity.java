@@ -186,7 +186,7 @@ public class OtpActivity extends AppCompatActivity {
 		
 		int incomingCode = getIntent().getIntExtra("VERIFICATION_CODE", 0);
 		if (incomingCode == 0) {
-			incomingCode = 1000 + new java.util.Random().nextInt(9000);
+			incomingCode = 1000 + new java.security.SecureRandom().nextInt(9000); // التحصين: مولد آمن
 		}
 		final int[] realCodeWrapper = { incomingCode };
 		
@@ -252,7 +252,17 @@ public class OtpActivity extends AppCompatActivity {
 				if (s1.length() > 0 && s2.length() > 0 && s3.length() > 0 && s4.length() > 0) {
 					String combined = s1 + s2 + s3 + s4;
 					
-					if (Integer.parseInt(combined) == realCodeWrapper[0]) {
+					// التحصين: مقارنة ثابتة الزمن وتحويل آمن (لا NumberFormatException)
+					boolean codeOk = false;
+					try {
+						String expect = String.valueOf(realCodeWrapper[0]);
+						if (combined.length() == expect.length()) {
+							int diff = 0;
+							for (int ci = 0; ci < combined.length(); ci++) diff |= combined.charAt(ci) ^ expect.charAt(ci);
+							codeOk = (diff == 0);
+						}
+					} catch (Throwable ignored) {}
+					if (codeOk) {
 						if (tvOtpError != null) tvOtpError.setText("");
 						
 						android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
@@ -374,7 +384,7 @@ public class OtpActivity extends AppCompatActivity {
 			btnResend.setOnClickListener(new android.view.View.OnClickListener() {
 				@Override
 				public void onClick(android.view.View view) {
-					realCodeWrapper[0] = 1000 + new java.util.Random().nextInt(9000);
+					realCodeWrapper[0] = 1000 + new java.security.SecureRandom().nextInt(9000); // التحصين: مولد آمن
 					sendNotification.run();
 				}
 			});
@@ -473,4 +483,4 @@ public class OtpActivity extends AppCompatActivity {
 		finish();
 		
 	}
-}
+}

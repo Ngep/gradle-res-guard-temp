@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- تحصين الشبكة: منع HTTP الصريح كلياً والوثوق بشهادات النظام فقط.
+     تثبيت الشهادات (Certificate Pinning) جاهز كقالب معلّق أدناه:
+     ملؤه يتطلب بصمات SHA-256 حقيقية من خادمك — بصمة خاطئة تقطع الاتصال،
+     لذلك تُرك كخطوة يدوية موثقة في تقرير التحصين بدل تخمينها هنا. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!--
+    <domain-config>
+        <domain includeSubdomains="true">absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app</domain>
+        <pin-set expiration="2027-01-01">
+            <pin digest="SHA-256">REPLACE_WITH_REAL_PIN=</pin>
+            <pin digest="SHA-256">REPLACE_WITH_BACKUP_PIN=</pin>
+        </pin-set>
+    </domain-config>
+    -->
+</network-security-config>

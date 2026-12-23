@@ -105,21 +105,62 @@ public class SketchwareUtil {
         });
     }
 
+    /**
+     * قص صورة — بعد التحصين.
+     * كان يستخدم Uri.fromFile(file://) which يرمي FileUriExposedException على
+     * Android 7+ (targetSdk 24+) فينهار التطبيق فوراً. الآن:
+     * - URI عبر FileProvider (content://) مع منح صلاحيات القراءة/الكتابة للتطبيق القاصّ.
+     * - ناتج القص يُكتب إلى ملف في cache-path ويُمرَّر كـ output (بدل return-data الكاذبة).
+     * - فشل مصضبوط: لا تطبيق قصّ على الجهاز أو ملف غير موجود → رسالة واضحة بلا انهيار.
+     */
     public static void CropImage(Activity _activity, String _path, int _requestCode) {
+        if (_activity == null || _path == null || _path.trim().isEmpty()) return;
         try {
-            Intent _intent = new Intent("com.android.camera.action.CROP");
             File _file = new File(_path);
-            Uri _contentUri = Uri.fromFile(_file);
+            if (!_file.exists()) {
+                Toast.makeText(_activity, "ملف الصورة غير موجود", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Uri _contentUri;
+            try {
+                _contentUri = androidx.core.content.FileProvider.getUriForFile(
+                        _activity,
+                        _activity.getPackageName() + ".fileprovider",
+                        _file);
+            } catch (Throwable _t) {
+                Toast.makeText(_activity, "تعذر تجهيز الصورة للقص", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            File _outFile = new File(_activity.getCacheDir(), "crop_" + System.currentTimeMillis() + ".jpg");
+            Uri _outUri = androidx.core.content.FileProvider.getUriForFile(
+                    _activity,
+                    _activity.getPackageName() + ".fileprovider",
+                    _outFile);
+
+            Intent _intent = new Intent("com.android.camera.action.CROP");
             _intent.setDataAndType(_contentUri, "image/*");
             _intent.putExtra("crop", "true");
             _intent.putExtra("aspectX", 1);
             _intent.putExtra("aspectY", 1);
             _intent.putExtra("outputX", 280);
             _intent.putExtra("outputY", 280);
+            _intent.putExtra("scale", true);
             _intent.putExtra("return-data", false);
+            _intent.putExtra(android.provider.MediaStore.EXTRA_OUTPUT, _outUri);
+            _intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            _intent.setClipData(android.content.ClipData.newRawUri("output", _outUri));
+
+            if (_intent.resolveActivity(_activity.getPackageManager()) == null) {
+                Toast.makeText(_activity, "جهازك لا يدعم قص الصور", Toast.LENGTH_SHORT).show();
+                return;
+            }
             _activity.startActivityForResult(_intent, _requestCode);
         } catch (ActivityNotFoundException _e) {
-            Toast.makeText(_activity, "Your device doesn't support the crop action!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(_activity, "جهازك لا يدعم قص الصور", Toast.LENGTH_SHORT).show();
+        } catch (Throwable _t) {
+            Toast.makeText(_activity, "تعذر فتح شاشة القص", Toast.LENGTH_SHORT).show();
         }
     }
 

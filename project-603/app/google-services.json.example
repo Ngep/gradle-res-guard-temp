@@ -1,0 +1,21 @@
+{
+  "_README": "انسخ هذا الملف إلى google-services.json واستبدل القيم من Firebase Console (Project settings > Your apps > Android). البناء لا يتطلب وجود الملف (تُقرأ القيم من res/values/secrets.xml)، لكن وجوده يفعّل ملحق google-services الرسمي وهو المسار الموصى به.",
+  "project_info": {
+    "project_number": "961756126391",
+    "firebase_url": "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "absher-b01bb",
+    "storage_bucket": "absher-b01bb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:961756126391:android:d8927b86975ed403f50132",
+        "android_client_info": { "package_name": "com.mhd.absher" }
+      },
+      "oauth_client": [],
+      "api_key": [ { "current_key": "REPLACE_WITH_RESTRICTED_KEY_FROM_CONSOLE" } ],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}
