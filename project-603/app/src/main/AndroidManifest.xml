@@ -1,7 +1,6 @@
 
 <manifest
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	package="com.mhd.absher">
+	xmlns:android="http://schemas.android.com/apk/res/android">
 	
 	<!-- الأذونات بعد التحصين:
 	     أُزيلت: RECOVER_KEYSTORE (واسع وغير ممنوح لتطبيقات الطرف الثالث)،
