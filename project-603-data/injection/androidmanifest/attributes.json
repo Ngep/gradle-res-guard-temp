@@ -1,0 +1,402 @@
+[
+  {
+    "name": "ActivityHomeActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "ActivityHomeActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "ActivityHomeActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "ActivityHomeActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "ActivityHomeActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "ActivityHomeActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "_application_attrs",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "ProfileActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "ProfileActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "ProfileActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "ProfileActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "ProfileActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "ProfileActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "DigitalDocumentsActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "DigitalDocumentsActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "DigitalDocumentsActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "DigitalDocumentsActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "DigitalDocumentsActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "DigitalDocumentsActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "NationalIdActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "NationalIdActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "NationalIdActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "NationalIdActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "NationalIdActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "NationalIdActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "DrivingLicenseImageActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "DrivingLicenseImageActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "DrivingLicenseImageActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "DrivingLicenseImageActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "DrivingLicenseImageActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "DrivingLicenseImageActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "VehiclesActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "VehiclesActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "VehiclesActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "VehiclesActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "VehiclesActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "VehiclesActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "VerificationRequestsActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "VerificationRequestsActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "VerificationRequestsActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "VerificationRequestsActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "VerificationRequestsActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "VerificationRequestsActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "AbsherTravelActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "AbsherTravelActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "AbsherTravelActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "AbsherTravelActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "AbsherTravelActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "AbsherTravelActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "DocumentsDeliveryActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "DocumentsDeliveryActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "DocumentsDeliveryActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "DocumentsDeliveryActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "DocumentsDeliveryActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "DocumentsDeliveryActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "TrafficFinesActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "TrafficFinesActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "TrafficFinesActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "TrafficFinesActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "TrafficFinesActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "TrafficFinesActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "OtherServicesActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "OtherServicesActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "OtherServicesActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "OtherServicesActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "OtherServicesActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "OtherServicesActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "WorkersActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "WorkersActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "WorkersActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "WorkersActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "WorkersActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "WorkersActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "FamilyActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "FamilyActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "FamilyActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "FamilyActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "FamilyActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "FamilyActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "MyServicesActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "MyServicesActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "MyServicesActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "MyServicesActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "MyServicesActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "MyServicesActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "BlockedActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "BlockedActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "BlockedActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "BlockedActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "BlockedActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "BlockedActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "NoInternetActivity",
+    "value": "android:configChanges\u003d\"orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout\""
+  },
+  {
+    "name": "NoInternetActivity",
+    "value": "android:hardwareAccelerated\u003d\"true\""
+  },
+  {
+    "name": "NoInternetActivity",
+    "value": "android:supportsPictureInPicture\u003d\"true\""
+  },
+  {
+    "name": "NoInternetActivity",
+    "value": "android:screenOrientation\u003d\"portrait\""
+  },
+  {
+    "name": "NoInternetActivity",
+    "value": "android:theme\u003d\"@style/AppTheme\""
+  },
+  {
+    "name": "NoInternetActivity",
+    "value": "android:windowSoftInputMode\u003d\"stateHidden\""
+  },
+  {
+    "name": "_application_permissions",
+    "value": "android:name\u003d\"android.permission.INTERNET\""
+  },
+  {
+    "name": "_application_permissions",
+    "value": "android:name\u003d\"android.permission.ACCESS_FINE_LOCATION\""
+  },
+  {
+    "name": "_application_permissions",
+    "value": "android:name\u003d\"android.permission.ACCESS_COARSE_LOCATION\""
+  }
+]

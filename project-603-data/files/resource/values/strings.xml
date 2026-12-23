@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">أبشر</string>
+    <string name="settings_title">الاعدادات</string>
+    <string name="settings_close">اغلاق</string>
+    <string name="sec_account">تفاصيل الحساب</string>
+    <string name="fallback_name">سالم مبارك سالم الجوهي</string>
+    <string name="id_prefix">رقم الهوية </string>
+    <string name="fallback_id">2467216608</string>
+    <string name="verified_absher">موثق أبشر</string>
+    <string name="sec_privacy">الخصوصية والامان</string>
+    <string name="trusted_devices">الأجهزة الموثقة</string>
+    <string name="face_id_title">تفعيل معرف الوجه</string>
+    <string name="face_id_sub">معرف الوجة شرط لاستعراض الوثائق الرقمية واستخدام موثق أبشر والإبقاء على تسجيل الدخول</string>
+    <string name="blur_photo_title">تعتيم الصورة</string>
+    <string name="sec_prefs">التفضيلات</string>
+    <string name="lang_label">اللغة</string>
+    <string name="lang_current">عربي(الحالية)</string>
+    <string name="lang_sub">يستخدم التطبيق لغة الجهاز الحالية. لتغيير لغة التطبيق</string>
+    <string name="lang_change_btn">تغيير اللغة من الاعدادات</string>
+    <string name="sec_calendar">التقويم</string>
+    <string name="cal_sub">سيتم عرض جميع التواريخ بالتاريخ الميلادي</string>
+    <string name="cal_gregorian">التاريخ الميلادي</string>
+    <string name="cal_hijri">التاريخ الهجري</string>
+    <string name="delete_digital_id">احذف هويتك الرقمية</string>
+    <string name="sec_support">الدعم</string>
+    <string name="support_contact">تواصل معنا</string>
+    <string name="support_chat">المحادثة المباشره</string>
+    <string name="support_privacy">سياسة الخصوصية</string>
+    <string name="logout_btn">تسجيل الخروج</string>
+    <string name="logout_success">تم تسجيل الخروج بنجاح</string>
+</resources>

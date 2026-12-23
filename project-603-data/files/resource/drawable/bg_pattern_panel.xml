@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<!-- الخلفية الصلبة: فاتحة نهاراً، خضراء داكنة ليلاً (راجع colors.xml / values-night/colors.xml) -->
+	<item android:drawable="@color/pattern_panel_bg" />
+
+	<!-- النقش الزخرفي: مثبّت أعلى الحافة اليمينية (أو اليسرى في RTL حسب gravity) -->
+	<item
+		android:gravity="top|end"
+		android:drawable="@drawable/ic_pattern_bars" />
+
+</layer-list>

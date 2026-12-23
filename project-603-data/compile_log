@@ -1,0 +1,12 @@
+----------
+1. ERROR in /storage/emulated/0/.sketchware/data/603/files/java/GuestServicesActivity.java (at line 264)
+	pass = VaultKeyProvider.getPassChars(this);
+	       ^^^^^^^^^^^^^^^^
+VaultKeyProvider cannot be resolved
+----------
+2. ERROR in /storage/emulated/0/.sketchware/data/603/files/java/GuestServicesActivity.java (at line 1140)
+	ViewGroup root = findViewById(android.R.content);
+	                                        ^^^^^^^
+content cannot be resolved or is not a field
+----------
+2 problems (2 errors)
