@@ -1,0 +1,42 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:gravity="center"
+	android:orientation="vertical"
+	android:background="#fff5f7f8"
+	android:padding="24dp"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+	<ImageView
+		android:id="@+id/ivServiceIcon"
+		android:layout_width="80dp"
+		android:layout_height="80dp"
+		android:scaleType="fitCenter"
+		android:src="@android:drawable/ic_dialog_info" />
+	<Space
+		android:id="@+id/space95"
+		android:layout_width="match_parent"
+		android:layout_height="20dp" />
+	<TextView
+		android:id="@+id/tvMainMessage"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:gravity="center_horizontal|center_vertical"
+		android:text="لا توجد معلومات متوفرة"
+		android:textSize="18sp"
+		android:textStyle="bold"
+		android:textColor="#111111" />
+	<Space
+		android:id="@+id/space96"
+		android:layout_width="match_parent"
+		android:layout_height="8dp" />
+	<TextView
+		android:id="@+id/tvSubMessage"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:gravity="center_horizontal|center_vertical"
+		android:text="يرجى إعادة المحاولة في وقت لاحق"
+		android:textSize="14sp"
+		android:textColor="#777777" />
+</LinearLayout>

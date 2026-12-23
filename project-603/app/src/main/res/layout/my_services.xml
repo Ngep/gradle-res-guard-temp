@@ -1,0 +1,423 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/rootMyServices"
+	android:background="#ffffffff"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:layoutDirection="rtl">
+	<ScrollView
+		android:id="@+id/scrollMyServices"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:fillViewport="true"
+		android:layout_above="@id/bottomNavMyServices">
+		<LinearLayout
+			android:id="@+id/contentMyServices"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingBottom="24dp"
+			android:orientation="vertical"
+			android:layoutDirection="rtl">
+			<RelativeLayout
+				android:id="@+id/topHeader"
+				android:layout_width="match_parent"
+				android:layout_height="70dp"
+				android:paddingTop="14dp"
+				android:paddingStart="16dp"
+				android:paddingEnd="16dp">
+				<ImageView
+					android:id="@+id/ivAbsherLogo"
+					android:layout_width="56dp"
+					android:layout_height="56dp"
+					android:src="@drawable/hhn_2"
+					android:scaleType="fitCenter"
+					android:layout_alignParentStart="true"
+					android:layout_centerVertical="true" />
+				<ImageView
+					android:id="@+id/ivInterior"
+					android:layout_width="50dp"
+					android:layout_height="50dp"
+					android:src="@drawable/hhn_1"
+					android:scaleType="fitCenter"
+					android:layout_marginStart="12dp"
+					android:layout_toEndOf="@id/ivAbsherLogo"
+					android:layout_centerVertical="true" />
+				<ImageView
+					android:id="@+id/ivBell"
+					android:layout_width="28dp"
+					android:layout_height="28dp"
+					android:src="@drawable/ic_setting"
+					android:scaleType="fitCenter"
+					android:tint="#ff0b7d4a"
+					android:layout_alignParentEnd="true"
+					android:layout_centerVertical="true" />
+				<ImageView
+					android:id="@+id/ivSettings"
+					android:layout_width="28dp"
+					android:layout_height="28dp"
+					android:src="@drawable/icon_setting"
+					android:scaleType="fitCenter"
+					android:tint="#ff0b7d4a"
+					android:layout_marginEnd="18dp"
+					android:layout_toStartOf="@id/ivBell"
+					android:layout_centerVertical="true" />
+			</RelativeLayout>
+			<TextView
+				android:id="@+id/tvTitle"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="6dp"
+				android:paddingBottom="10dp"
+				android:gravity="right"
+				android:text="خدماتي"
+				android:textSize="40sp"
+				android:textColor="#111111"
+				android:paddingStart="16dp"
+				android:paddingEnd="16dp" />
+			<RelativeLayout
+				android:id="@+id/searchContainer"
+				android:layout_width="match_parent"
+				android:layout_height="56dp"
+				android:layout_marginTop="6dp"
+				android:background="@drawable/bg_search_rounded"
+				android:layout_marginStart="16dp"
+				android:layout_marginEnd="16dp">
+				<ImageView
+					android:id="@+id/ivSearch"
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					android:src="@drawable/ic_search"
+					android:scaleType="fitCenter"
+					android:tint="#ff7b8087"
+					android:layout_marginStart="18dp"
+					android:layout_alignParentStart="true"
+					android:layout_centerVertical="true" />
+				<TextView
+					android:id="@+id/tvSearchHint"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="ابحث باسم الخدمة..."
+					android:textSize="18sp"
+					android:textColor="#9AA0A6"
+					android:layout_marginStart="12dp"
+					android:layout_toEndOf="@id/ivSearch"
+					android:layout_centerVertical="true" />
+			</RelativeLayout>
+			<RelativeLayout
+				android:id="@+id/cardNotice"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="16dp"
+				android:padding="18dp"
+				android:background="@drawable/bg_notice_card"
+				android:layout_marginStart="16dp"
+				android:layout_marginEnd="16dp">
+				<RelativeLayout
+					android:id="@+id/infoCircle"
+					android:layout_width="42dp"
+					android:layout_height="42dp"
+					android:background="@drawable/bg_info_circle"
+					android:layout_alignParentStart="true"
+					android:layout_centerVertical="true">
+					<ImageView
+						android:id="@+id/imageview35"
+						android:layout_width="match_parent"
+						android:layout_height="match_parent"
+						android:src="@drawable/ic_info"
+						android:scaleType="fitCenter" />
+				</RelativeLayout>
+				<ImageView
+					android:id="@+id/btnCloseNotice"
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					android:src="@drawable/ic_close"
+					android:scaleType="fitCenter"
+					android:tint="#ff6b6f76"
+					android:layout_alignParentEnd="true"
+					android:layout_centerVertical="true" />
+				<LinearLayout
+					android:id="@+id/noticeText"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:gravity="center_horizontal|center_vertical"
+					android:orientation="vertical"
+					android:layout_marginStart="10dp"
+					android:layout_marginEnd="10dp"
+					android:layout_toStartOf="@id/btnCloseNotice"
+					android:layout_toEndOf="@id/infoCircle">
+					<TextView
+						android:id="@+id/textview56"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:gravity="center_horizontal|center_vertical"
+						android:text="تم نقل المركبات إلى الصفحة الرئيسية"
+						android:textSize="20sp"
+						android:textColor="#222222"
+						android:lineSpacingExtra="4dp" />
+					<TextView
+						android:id="@+id/textview57"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="6dp"
+						android:gravity="center_horizontal|center_vertical"
+						android:text="خدمات المركبات متاحة الآن على الشاشة الرئيسية"
+						android:textSize="16sp"
+						android:textColor="#7A7F86"
+						android:lineSpacingExtra="3dp" />
+				</LinearLayout>
+			</RelativeLayout>
+			<GridLayout
+				android:id="@+id/gridServices"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="18dp"
+				android:rowCount="2"
+				android:columnCount="2"
+				android:useDefaultMargins="true"
+				android:layout_marginStart="16dp"
+				android:layout_marginEnd="16dp">
+				<LinearLayout
+					android:id="@+id/cardRenewLicense"
+					android:layout_width="0dp"
+					android:layout_height="170dp"
+					android:padding="16dp"
+					android:background="@drawable/bg_service_card"
+					android:gravity="center_horizontal|center_vertical"
+					android:orientation="vertical"
+					android:layout_columnWeight="1">
+					<ImageView
+						android:id="@+id/imageview36"
+						android:layout_width="56dp"
+						android:layout_height="56dp"
+						android:src="@drawable/ic_card1"
+						android:scaleType="fitCenter"
+						android:tint="#ff0b7d4a" />
+					<TextView
+						android:id="@+id/textview58"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="10dp"
+						android:gravity="center_horizontal|center_vertical"
+						android:text="تجديد رخصة\nالقيادة"
+						android:textSize="20sp"
+						android:textColor="#222222" />
+				</LinearLayout>
+				<LinearLayout
+					android:id="@+id/cardBirthRegistration"
+					android:layout_width="0dp"
+					android:layout_height="170dp"
+					android:padding="16dp"
+					android:background="@drawable/bg_service_card"
+					android:gravity="center_horizontal|center_vertical"
+					android:orientation="vertical"
+					android:layout_columnWeight="1">
+					<ImageView
+						android:id="@+id/imageview37"
+						android:layout_width="56dp"
+						android:layout_height="56dp"
+						android:src="@drawable/ic_pin"
+						android:scaleType="fitCenter"
+						android:tint="#ff0b7d4a" />
+					<TextView
+						android:id="@+id/textview59"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="10dp"
+						android:gravity="center_horizontal|center_vertical"
+						android:text="تسجيل المواليد"
+						android:textSize="20sp"
+						android:textColor="#222222" />
+				</LinearLayout>
+				<LinearLayout
+					android:id="@+id/cardVerification"
+					android:layout_width="0dp"
+					android:layout_height="170dp"
+					android:padding="16dp"
+					android:background="@drawable/bg_service_card"
+					android:gravity="center_horizontal|center_vertical"
+					android:orientation="vertical"
+					android:layout_columnWeight="1">
+					<ImageView
+						android:id="@+id/imageview38"
+						android:layout_width="56dp"
+						android:layout_height="56dp"
+						android:src="@drawable/vgv_1"
+						android:scaleType="fitCenter"
+						android:tint="#ff0b7d4a" />
+					<TextView
+						android:id="@+id/textview60"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="10dp"
+						android:gravity="center_horizontal|center_vertical"
+						android:text="خدمات التوثّق"
+						android:textSize="20sp"
+						android:textColor="#222222" />
+				</LinearLayout>
+				<LinearLayout
+					android:id="@+id/cardRenewIqama"
+					android:layout_width="0dp"
+					android:layout_height="170dp"
+					android:padding="16dp"
+					android:background="@drawable/bg_service_card"
+					android:gravity="center_horizontal|center_vertical"
+					android:orientation="vertical"
+					android:layout_columnWeight="1">
+					<ImageView
+						android:id="@+id/imageview39"
+						android:layout_width="56dp"
+						android:layout_height="56dp"
+						android:src="@drawable/ic_card2"
+						android:scaleType="fitCenter"
+						android:tint="#ff0b7d4a" />
+					<TextView
+						android:id="@+id/textview61"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="10dp"
+						android:gravity="center_horizontal|center_vertical"
+						android:text="تجديد هوية مقيم"
+						android:textSize="20sp"
+						android:textColor="#222222" />
+				</LinearLayout>
+			</GridLayout>
+			<Space
+				android:id="@+id/space42"
+				android:layout_width="match_parent"
+				android:layout_height="90dp" />
+		</LinearLayout>
+	</ScrollView>
+	<ImageButton
+		android:id="@+id/btnChat"
+		android:layout_width="66dp"
+		android:layout_height="66dp"
+		android:layout_marginBottom="88dp"
+		android:background="@drawable/bg_chat_circle"
+		android:src="@drawable/ic_chat_circle"
+		android:scaleType="centerInside"
+		android:contentDescription="Chat"
+		android:layout_marginEnd="16dp"
+		android:layout_alignParentBottom="true"
+		android:layout_alignParentEnd="true" />
+	<LinearLayout
+		android:id="@+id/bottomNavMyServices"
+		android:layout_width="match_parent"
+		android:layout_height="64dp"
+		android:background="#FFFFFF"
+		android:gravity="center_horizontal|center_vertical"
+		android:orientation="horizontal"
+		android:weightSum="5"
+		android:elevation="6dp"
+		android:layoutDirection="rtl"
+		android:layout_alignParentBottom="true">
+		<LinearLayout
+			android:id="@+id/navHome"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview44"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_11"
+				android:scaleType="fitCenter" />
+			<TextView
+				android:id="@+id/textview66"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="الرئيسية"
+				android:textSize="11sp"
+				android:textColor="#9AA0A6" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navMyServices"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview43"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_8"
+				android:scaleType="fitCenter"
+				android:tint="#ff0b7d4a" />
+			<TextView
+				android:id="@+id/textview65"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدماتي"
+				android:textSize="11sp"
+				android:textStyle="bold"
+				android:textColor="#0B7D4A" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navFamily"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview42"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_6"
+				android:scaleType="fitCenter" />
+			<TextView
+				android:id="@+id/textview64"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عائلتي"
+				android:textSize="11sp"
+				android:textColor="#9AA0A6" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navWorkers"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview41"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_3"
+				android:scaleType="fitCenter" />
+			<TextView
+				android:id="@+id/textview63"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عمالتي"
+				android:textSize="11sp"
+				android:textColor="#9AA0A6" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navOther"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview40"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_2"
+				android:scaleType="fitCenter" />
+			<TextView
+				android:id="@+id/textview62"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدمات أخرى"
+				android:textSize="11sp"
+				android:textColor="#9AA0A6" />
+		</LinearLayout>
+	</LinearLayout>
+</RelativeLayout>

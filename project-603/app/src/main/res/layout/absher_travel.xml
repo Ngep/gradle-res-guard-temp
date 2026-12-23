@@ -1,0 +1,277 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/rootAbsherTravel"
+	android:background="#ffffffff"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:layoutDirection="locale">
+	<RelativeLayout
+		android:id="@+id/topBar"
+		android:layout_width="match_parent"
+		android:layout_height="58dp"
+		android:background="#FFFFFF"
+		android:paddingStart="16dp"
+		android:paddingEnd="16dp">
+		<ImageView
+			android:id="@+id/btnBack"
+			android:layout_width="40dp"
+			android:layout_height="match_parent"
+			android:src="@drawable/ic_left_arrow2"
+			android:scaleType="centerInside"
+			android:rotation="180"
+			android:layout_alignParentStart="true"
+			android:layout_centerVertical="true" />
+		<TextView
+			android:id="@+id/tvTitle"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="طلبات السفر"
+			android:textSize="22sp"
+			android:textColor="#000000"
+			android:layout_centerInParent="true" />
+	</RelativeLayout>
+	<LinearLayout
+		android:id="@+id/bottomNav"
+		android:layout_width="match_parent"
+		android:layout_height="64dp"
+		android:background="#FFFFFF"
+		android:gravity="center_horizontal|center_vertical"
+		android:orientation="horizontal"
+		android:elevation="4dp"
+		android:layout_alignParentBottom="true">
+		<LinearLayout
+			android:id="@+id/navHome"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview10"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_11"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview10"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="الرئيسية"
+				android:textSize="11sp"
+				android:textColor="#009A55" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear12"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview9"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_7"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview9"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدماتي"
+				android:textSize="11sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear11"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview8"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_6"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview8"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عائلتي"
+				android:textSize="11sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear10"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview7"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_3"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview7"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عمالتي"
+				android:textSize="11sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear9"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview6"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_2"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview6"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدمات أخرى"
+				android:textSize="11sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+	</LinearLayout>
+	<ScrollView
+		android:id="@+id/scrollContent"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:fillViewport="true"
+		android:layout_above="@id/bottomNav"
+		android:layout_below="@id/topBar">
+		<LinearLayout
+			android:id="@+id/linear13"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:padding="16dp"
+			android:orientation="vertical">
+			<LinearLayout
+				android:id="@+id/cardNotifications"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:padding="16dp"
+				android:background="@drawable/bg_card"
+				android:orientation="vertical">
+				<RelativeLayout
+					android:id="@+id/relativelayout2"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content">
+					<ImageView
+						android:id="@+id/ivInfo"
+						android:layout_width="34dp"
+						android:layout_height="34dp"
+						android:src="@drawable/letter_i"
+						android:scaleType="centerInside"
+						android:layout_alignParentStart="true" />
+					<LinearLayout
+						android:id="@+id/linear14"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:orientation="vertical"
+						android:layout_marginStart="12dp"
+						android:layout_toEndOf="@id/ivInfo">
+						<TextView
+							android:id="@+id/tvNotifTitle"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="تفعيل الإشعارات"
+							android:textSize="20sp"
+							android:textColor="#000000" />
+						<TextView
+							android:id="@+id/tvNotifSub"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="6dp"
+							android:text="السماح للإشعارات لتذكيرك بالأمور المهمة\nحول رحلاتك"
+							android:textSize="14sp"
+							android:textColor="#777777" />
+					</LinearLayout>
+				</RelativeLayout>
+				<RelativeLayout
+					android:id="@+id/rowEnableNotif"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="18dp">
+					<TextView
+						android:id="@+id/tvEnableNotif"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="تفعيل الإشعارات"
+						android:textSize="18sp"
+						android:textColor="#0B7A4B"
+						android:layout_alignParentStart="true"
+						android:layout_centerVertical="true" />
+					<TextView
+						android:id="@+id/tvClose"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="×"
+						android:textSize="26sp"
+						android:textColor="#777777"
+						android:layout_alignParentEnd="true"
+						android:layout_centerVertical="true" />
+				</RelativeLayout>
+			</LinearLayout>
+			<Space
+				android:id="@+id/space15"
+				android:layout_width="match_parent"
+				android:layout_height="40dp" />
+			<LinearLayout
+				android:id="@+id/linear16"
+				android:layout_width="match_parent"
+				android:layout_height="0dp"
+				android:gravity="center_horizontal|center_vertical"
+				android:orientation="vertical"
+				android:layout_weight="1">
+				<ImageView
+					android:id="@+id/ivEmptyIcon"
+					android:layout_width="70dp"
+					android:layout_height="70dp"
+					android:src="@drawable/ic_map_placeholder"
+					android:scaleType="centerInside" />
+				<TextView
+					android:id="@+id/tvEmptyTitle"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="18dp"
+					android:text="لا توجد طلبات سفر"
+					android:textSize="24sp"
+					android:textColor="#000000" />
+				<TextView
+					android:id="@+id/tvEmptySub"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="10dp"
+					android:gravity="center_horizontal|center_vertical"
+					android:text="بمجرد إنشاء أو الانضمام إلى طلب سفر\nلعبور حدود دول الخليج، سيتم عرضها هنا"
+					android:textSize="14sp"
+					android:textColor="#888888" />
+			</LinearLayout>
+			<TextView
+				android:id="@+id/btnCreateTrip"
+				android:layout_width="match_parent"
+				android:layout_height="56dp"
+				android:layout_marginBottom="10dp"
+				android:background="@drawable/bg_green_button"
+				android:gravity="center_horizontal|center_vertical"
+				android:text="إنشاء طلب سفر"
+				android:textSize="18sp"
+				android:textColor="#FFFFFF" />
+		</LinearLayout>
+	</ScrollView>
+</RelativeLayout>

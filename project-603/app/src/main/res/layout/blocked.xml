@@ -1,0 +1,131 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#000000"
+	android:gravity="center"
+	android:orientation="vertical"
+	android:padding="24dp">
+	<LinearLayout
+		android:id="@+id/linear12"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:paddingLeft="24dp"
+		android:paddingTop="36dp"
+		android:paddingRight="24dp"
+		android:paddingBottom="36dp"
+		android:background="@drawable/bg_card_dark"
+		android:gravity="center_horizontal"
+		android:orientation="vertical">
+		<LinearLayout
+			android:id="@+id/linear13"
+			android:layout_width="84dp"
+			android:layout_height="84dp"
+			android:layout_marginBottom="24dp"
+			android:background="@drawable/bg_circle_red"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical">
+			<ImageView
+				android:id="@+id/imageview_ban_icon"
+				android:layout_width="40dp"
+				android:layout_height="40dp"
+				android:src="@drawable/default_image"
+				android:scaleType="fitCenter"
+				android:tint="#FF3B30" />
+		</LinearLayout>
+		<TextView
+			android:id="@+id/textview_ban_title"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="12dp"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="تم تعليق الحساب"
+			android:textSize="26sp"
+			android:textStyle="bold"
+			android:textColor="#FFFFFF" />
+		<TextView
+			android:id="@+id/textview_ban_desc"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="22dp"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="عذراً، لقد تم إيقاف صلاحية الوصول إلى هذا الحساب مؤقتاً أو نهائياً من قبل الإدارة الرجاء التواصل مع فريق الدعم."
+			android:textSize="14sp"
+			android:textColor="#A0A0A0"
+			android:lineSpacingExtra="6dp" />
+		<LinearLayout
+			android:id="@+id/linear14"
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:layout_marginBottom="20dp"
+			android:background="#2D2D2D"
+			android:orientation="horizontal" />
+		<LinearLayout
+			android:id="@+id/linear_phone"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="20dp"
+			android:padding="14dp"
+			android:background="@drawable/bg_phone_box"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical">
+			<TextView
+				android:id="@+id/textview15"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="رقم التواصل عبر واتساب"
+				android:textSize="12sp"
+				android:textColor="#808080" />
+			<TextView
+				android:id="@+id/textview16"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="4dp"
+				android:text="‏‪714691031‬‏"
+				android:textSize="22sp"
+				android:textStyle="bold"
+				android:textColor="#FFFFFF"
+				android:letterSpacing="0.08"
+				android:textIsSelectable="true" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear_whatsapp_btn"
+			android:layout_width="match_parent"
+			android:layout_height="52dp"
+			android:layout_marginBottom="12dp"
+			android:background="@drawable/bg_btn_whatsapp"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="horizontal"
+			android:focusable="true"
+			android:elevation="4dp">
+			<TextView
+				android:id="@+id/textview7"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="تواصل مع الإدارة عبر واتساب"
+				android:textSize="15sp"
+				android:textStyle="bold"
+				android:textColor="#FFFFFF" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear_exit_btn"
+			android:layout_width="match_parent"
+			android:layout_height="52dp"
+			android:background="@drawable/bg_btn_exit"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="horizontal"
+			android:focusable="true"
+			android:elevation="4dp">
+			<TextView
+				android:id="@+id/textview8"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="إغلاق التطبيق"
+				android:textSize="15sp"
+				android:textStyle="bold"
+				android:textColor="#FFFFFF" />
+		</LinearLayout>
+	</LinearLayout>
+</LinearLayout>

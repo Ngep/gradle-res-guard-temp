@@ -1,0 +1,156 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/rootTraffic"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#FFFFFF"
+	android:layoutDirection="rtl">
+	<RelativeLayout
+		android:id="@+id/topBarTraffic"
+		android:layout_width="match_parent"
+		android:layout_height="56dp"
+		android:background="#FFFFFF"
+		android:elevation="2dp"
+		android:paddingStart="16dp"
+		android:paddingEnd="16dp"
+		android:layout_alignParentTop="true">
+		<TextView
+			android:id="@+id/btnBackTraffic"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:padding="8dp"
+			android:text="➔"
+			android:textSize="20sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:layout_alignParentStart="true"
+			android:layout_centerVertical="true" />
+		<TextView
+			android:id="@+id/tvTitleTraffic"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="المخالفات المرورية"
+			android:textSize="18sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:layout_centerInParent="true" />
+		<TextView
+			android:id="@+id/btnSearchTraffic"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:padding="8dp"
+			android:text="🔍"
+			android:textSize="18sp"
+			android:layout_alignParentEnd="true"
+			android:layout_centerVertical="true" />
+	</RelativeLayout>
+	<LinearLayout
+		android:id="@+id/tabsRow"
+		android:layout_width="match_parent"
+		android:layout_height="48dp"
+		android:gravity="center_vertical"
+		android:orientation="horizontal"
+		android:layout_below="@id/topBarTraffic">
+		<TextView
+			android:id="@+id/tvTabUnpaid"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="غير مدفوعة"
+			android:textSize="16sp"
+			android:textStyle="bold"
+			android:textColor="#0E6B4E"
+			android:layout_weight="1" />
+		<TextView
+			android:id="@+id/tvTabPaid"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="مدفوعة"
+			android:textSize="16sp"
+			android:textColor="#8A8A8A"
+			android:layout_weight="1" />
+	</LinearLayout>
+	<LinearLayout
+		android:id="@+id/indicatorRow"
+		android:layout_width="match_parent"
+		android:layout_height="3dp"
+		android:orientation="horizontal"
+		android:layout_below="@id/tabsRow">
+		<View
+			android:id="@+id/indicatorUnpaid"
+			android:layout_width="0dp"
+			android:layout_height="3dp"
+			android:background="#0E6B4E"
+			android:layout_weight="1" />
+		<View
+			android:id="@+id/indicatorPaid"
+			android:layout_width="0dp"
+			android:layout_height="3dp"
+			android:background="@android:color/transparent"
+			android:layout_weight="1" />
+	</LinearLayout>
+	<LinearLayout
+		android:id="@+id/emptyContent"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:padding="24dp"
+		android:gravity="center_horizontal|center_vertical"
+		android:orientation="vertical"
+		android:layout_above="@id/bottomAreaTraffic"
+		android:layout_below="@id/indicatorRow">
+		<ImageView
+			android:id="@+id/imgEmpty"
+			android:layout_width="80dp"
+			android:layout_height="80dp"
+			android:scaleType="fitCenter"
+			android:src="@android:drawable/ic_dialog_info"
+			app:tint="#8A8A8A" />
+		<TextView
+			android:id="@+id/tvEmptyMain"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="16dp"
+			android:text="لا يوجد لديك مخالفات مرورية"
+			android:textSize="20sp"
+			android:textStyle="bold"
+			android:textColor="#111111" />
+		<TextView
+			android:id="@+id/tvEmptySub"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="8dp"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="سيتم عرض المخالفات المرورية غير\nالمدفوعة هنا"
+			android:textSize="15sp"
+			android:textColor="#7A7A7A" />
+	</LinearLayout>
+	<LinearLayout
+		android:id="@+id/bottomAreaTraffic"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:padding="16dp"
+		android:background="#FFFFFF"
+		android:orientation="vertical"
+		android:layout_alignParentBottom="true">
+		<LinearLayout
+			android:id="@+id/btnHandledObjections"
+			android:layout_width="match_parent"
+			android:layout_height="52dp"
+			android:background="@drawable/bg_green_outline_rounded"
+			android:gravity="center_horizontal|center_vertical"
+			android:paddingStart="16dp"
+			android:paddingEnd="16dp">
+			<TextView
+				android:id="@+id/textview174"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="الاعتراضات التي تم معالجتها"
+				android:textSize="15sp"
+				android:textStyle="bold"
+				android:textColor="#0E6B4E" />
+		</LinearLayout>
+	</LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,67 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:background="#ffffffff"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+	<RelativeLayout
+		android:id="@+id/topBar"
+		android:layout_width="match_parent"
+		android:layout_height="58dp"
+		android:background="#FFFFFF"
+		android:gravity="center_vertical"
+		android:paddingStart="16dp"
+		android:paddingEnd="16dp">
+		<TextView
+			android:id="@+id/tvTitleEmpty"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="صفحة"
+			android:textSize="18sp"
+			android:textColor="#000000"
+			android:layout_centerInParent="true" />
+		<ImageView
+			android:id="@+id/btnBackEmpty"
+			android:layout_width="26dp"
+			android:layout_height="26dp"
+			android:src="@drawable/ic_left_arrow2"
+			android:scaleType="center"
+			android:layout_alignParentEnd="true" />
+	</RelativeLayout>
+	<LinearLayout
+		android:id="@+id/linear122"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:padding="24dp"
+		android:gravity="center_horizontal|center_vertical"
+		android:orientation="vertical"
+		android:layoutDirection="rtl"
+		android:layout_below="@id/topBar">
+		<ImageView
+			android:id="@+id/ivEmptyIcon"
+			android:layout_width="70dp"
+			android:layout_height="70dp"
+			android:src="@drawable/carvehecl"
+			android:scaleType="center"
+			android:contentDescription="icon" />
+		<TextView
+			android:id="@+id/tvMainMessage"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="16dp"
+			android:text="لا توجد بيانات"
+			android:textSize="18sp"
+			android:textStyle="bold"
+			android:textColor="#000000" />
+		<TextView
+			android:id="@+id/tvSubMessage"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="سيتم عرض التفاصيل هنا عند توفرها."
+			android:textSize="13sp"
+			android:textColor="#777777" />
+	</LinearLayout>
+</RelativeLayout>

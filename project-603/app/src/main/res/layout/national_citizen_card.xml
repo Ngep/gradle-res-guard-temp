@@ -1,0 +1,163 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:gravity="center"
+	android:layoutDirection="rtl">
+	<RelativeLayout
+		android:id="@+id/documentCardCitizen"
+		android:layout_width="340dp"
+		android:layout_height="220dp"
+		android:background="#FFFFFF"
+		android:elevation="4dp"
+		android:layout_centerInParent="true">
+		<RelativeLayout
+			android:id="@+id/relativelayout6"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+			<ImageView
+				android:id="@+id/img_citizen_card_bg"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:src="@drawable/default_image"
+				android:scaleType="fitXY"
+				android:scaleX="1.1"
+				android:translationX="-6.0dp" />
+			<ImageView
+				android:id="@+id/img_citizen_user_photo"
+				android:layout_width="88dp"
+				android:layout_height="104dp"
+				android:layout_marginLeft="19dp"
+				android:layout_marginTop="57dp"
+				android:src="@drawable/tost2"
+				android:scaleType="fitXY"
+				android:scaleX="1.1"
+				android:translationX="-8.0dp"
+				android:layout_alignParentLeft="true" />
+			<FrameLayout
+				android:id="@+id/frame_layout4"
+				android:layout_width="34dp"
+				android:layout_height="34dp"
+				android:layout_marginLeft="19dp"
+				android:layout_marginTop="167dp"
+				android:padding="1dp"
+				android:background="#FFFFFF"
+				android:layout_alignParentLeft="true">
+				<ImageView
+					android:id="@+id/img_citizen_qrcode"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:src="@drawable/default_image"
+					android:scaleType="fitXY" />
+			</FrameLayout>
+			<TextView
+				android:id="@+id/tv_citizen_copy_number"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginLeft="35dp"
+				android:layout_marginTop="32dp"
+				android:textSize="11sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:translationY="7.0dp"
+				android:layout_alignParentLeft="true" />
+			<TextView
+				android:id="@+id/tv_citizen_name_ar"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="54dp"
+				android:layout_marginRight="18dp"
+				android:textSize="13sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:lines="1"
+				android:layout_alignParentRight="true" />
+			<TextView
+				android:id="@+id/tv_citizen_name_en"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="74dp"
+				android:layout_marginRight="18dp"
+				android:textSize="10sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:lines="1"
+				android:layout_alignParentRight="true" />
+			<TextView
+				android:id="@+id/tv_citizen_id_number"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="105dp"
+				android:layout_marginRight="54dp"
+				android:textSize="11sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:layout_alignParentRight="true" />
+			<TextView
+				android:id="@+id/tv_citizen_id_number_en"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="105dp"
+				android:layout_marginRight="160dp"
+				android:textSize="10sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:translationX="30.0dp"
+				android:layout_alignParentRight="true" />
+			<TextView
+				android:id="@+id/tv_citizen_birth_date"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="124dp"
+				android:layout_marginRight="54dp"
+				android:textSize="11sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:layout_alignParentRight="true" />
+			<TextView
+				android:id="@+id/tv_citizen_birth_date_en"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="124dp"
+				android:layout_marginRight="160dp"
+				android:textSize="10sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:translationX="29.0dp"
+				android:layout_alignParentRight="true" />
+			<TextView
+				android:id="@+id/tv_citizen_expiry_date"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="145dp"
+				android:layout_marginRight="54dp"
+				android:textSize="11sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:layout_alignParentRight="true" />
+			<TextView
+				android:id="@+id/tv_citizen_expiry_date_en"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="145dp"
+				android:layout_marginRight="160dp"
+				android:textSize="10sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:translationX="32.0dp"
+				android:layout_alignParentRight="true" />
+			<TextView
+				android:id="@+id/tv_citizen_birth_place"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="165dp"
+				android:layout_marginRight="54dp"
+				android:textSize="11sp"
+				android:textStyle="bold"
+				android:textColor="#000000"
+				android:layout_alignParentRight="true" />
+		</RelativeLayout>
+	</RelativeLayout>
+</RelativeLayout>

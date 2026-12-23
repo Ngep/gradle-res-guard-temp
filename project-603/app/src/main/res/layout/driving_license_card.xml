@@ -1,0 +1,237 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:gravity="center"
+	android:layoutDirection="rtl">
+	<RelativeLayout
+		android:id="@+id/documentCard2"
+		android:layout_width="340dp"
+		android:layout_height="220dp"
+		android:elevation="4dp"
+		android:layout_centerInParent="true">
+		<ImageView
+			android:id="@+id/ivDocument2"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:src="@drawable/default_image"
+			android:scaleType="fitXY" />
+		<ImageView
+			android:id="@+id/imageview_license_photo"
+			android:layout_width="88dp"
+			android:layout_height="104dp"
+			android:layout_marginLeft="19dp"
+			android:layout_marginTop="57dp"
+			android:src="@drawable/default_image"
+			android:scaleType="fitXY"
+			android:translationY="3.0dp"
+			android:layout_alignParentLeft="true" />
+		<FrameLayout
+			android:id="@+id/frame_license_qrcode"
+			android:layout_width="34dp"
+			android:layout_height="34dp"
+			android:layout_marginLeft="19dp"
+			android:layout_marginTop="167dp"
+			android:padding="1dp"
+			android:background="#FFFFFF"
+			android:layout_alignParentLeft="true">
+			<ImageView
+				android:id="@+id/imageview_license_barcode"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:src="@drawable/default_image"
+				android:scaleType="fitXY" />
+			<ImageView
+				android:id="@+id/imageview_license_qr_logo"
+				android:layout_width="10dp"
+				android:layout_height="10dp"
+				android:background="#FFFFFF"
+				android:src="@drawable/hhn_2"
+				android:scaleType="fitCenter"
+				android:layout_gravity="center_horizontal|center_vertical"
+				android:padding="0.5dp" />
+		</FrameLayout>
+		<TextView
+			android:id="@+id/tvLicenseNameAr"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="58dp"
+			android:layout_marginRight="115dp"
+			android:textSize="13sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:singleLine="true"
+			android:translationX="110.0dp"
+			android:ellipsize="end"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseNameEn"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="75dp"
+			android:layout_marginRight="115dp"
+			android:textSize="10sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:singleLine="true"
+			android:translationX="110.0dp"
+			android:ellipsize="end"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseIdNumberAr"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="93dp"
+			android:layout_marginRight="115dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="60.0dp"
+			android:translationY="-4.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseIdNumberEn"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="93dp"
+			android:layout_marginRight="210dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="91.0dp"
+			android:translationY="-4.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseIssueDateAr"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="125dp"
+			android:layout_marginRight="115dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="60.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseIssueDateEn"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="125dp"
+			android:layout_marginRight="210dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="91.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseBirthDateAr"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="143dp"
+			android:layout_marginRight="115dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="60.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseBirthDateEn"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="143dp"
+			android:layout_marginRight="210dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="91.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseNationalityAr"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="161dp"
+			android:layout_marginRight="115dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="60.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseNationalityEn"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="161dp"
+			android:layout_marginRight="210dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="91.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseExpiryDateAr"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="181dp"
+			android:layout_marginRight="115dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="60.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseExpiryDateEn"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="181dp"
+			android:layout_marginRight="210dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="91.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseBloodTypeAr"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="198dp"
+			android:layout_marginRight="115dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="60.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseBloodTypeEn"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="198dp"
+			android:layout_marginRight="210dp"
+			android:textSize="11sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="52.0dp"
+			android:layout_alignParentRight="true" />
+		<TextView
+			android:id="@+id/tvLicenseTypeEn"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:padding="8dp"
+			android:textSize="10sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="163.0dp"
+			android:translationY="98.0dp" />
+		<TextView
+			android:id="@+id/tvLicenseTypeAr"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:padding="8dp"
+			android:textSize="10sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:translationX="245.0dp"
+			android:translationY="99.0dp" />
+	</RelativeLayout>
+</RelativeLayout>

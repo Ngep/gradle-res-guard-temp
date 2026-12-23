@@ -1,0 +1,252 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/rootDelivery"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#ffffffff">
+	<RelativeLayout
+		android:id="@+id/topBar"
+		android:layout_width="match_parent"
+		android:layout_height="70dp"
+		android:background="#FFFFFF"
+		android:gravity="center_vertical"
+		android:paddingStart="18dp"
+		android:paddingEnd="18dp">
+		<ImageView
+			android:id="@+id/btnBack"
+			android:layout_width="28dp"
+			android:layout_height="28dp"
+			android:src="@drawable/default_image"
+			android:scaleType="center"
+			android:rotation="180"
+			android:contentDescription="back"
+			android:layout_alignParentEnd="true" />
+		<TextView
+			android:id="@+id/tvTitle"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="تسجيل حادث بسيط"
+			android:textSize="28sp"
+			android:textColor="#000000"
+			android:layout_centerInParent="true" />
+	</RelativeLayout>
+	<LinearLayout
+		android:id="@+id/bottomNav"
+		android:layout_width="match_parent"
+		android:layout_height="64dp"
+		android:background="#FFFFFF"
+		android:gravity="center_vertical"
+		android:orientation="horizontal"
+		android:elevation="4dp"
+		android:layout_alignParentBottom="true">
+		<LinearLayout
+			android:id="@+id/navHome"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview120"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_11"
+				android:scaleType="center" />
+			<TextView
+				android:id="@+id/textview212"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="الرئيسية"
+				android:textSize="11sp"
+				android:textColor="#009A55" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navMyServices"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview119"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_7"
+				android:scaleType="center" />
+			<TextView
+				android:id="@+id/textview211"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدماتي"
+				android:textSize="11sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navFamily"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview118"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_6"
+				android:scaleType="center" />
+			<TextView
+				android:id="@+id/textview210"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عائلتي"
+				android:textSize="11sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navWorkers"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview117"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_3"
+				android:scaleType="center" />
+			<TextView
+				android:id="@+id/textview209"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عمالتي"
+				android:textSize="11sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navOtherServices"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview116"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_2"
+				android:scaleType="center" />
+			<TextView
+				android:id="@+id/textview208"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدمات أخرى"
+				android:textSize="11sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+	</LinearLayout>
+	<LinearLayout
+		android:id="@+id/contentWrap"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:orientation="vertical"
+		android:layout_above="@id/bottomNav"
+		android:layout_below="@id/topBar">
+		<LinearLayout
+			android:id="@+id/tabsRow"
+			android:layout_width="match_parent"
+			android:layout_height="64dp"
+			android:gravity="center_vertical"
+			android:orientation="horizontal"
+			android:paddingStart="22dp"
+			android:paddingEnd="22dp">
+			<LinearLayout
+				android:id="@+id/tabReceived"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:gravity="center_horizontal"
+				android:orientation="vertical"
+				android:layout_weight="1">
+				<TextView
+					android:id="@+id/tvTabReceived"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="الطلبات المستلمة"
+					android:textSize="18sp"
+					android:textColor="#0B7A4B" />
+				<View
+					android:id="@+id/indicatorReceived"
+					android:layout_width="match_parent"
+					android:layout_height="3dp"
+					android:layout_marginTop="10dp"
+					android:background="#0B7A4B" />
+			</LinearLayout>
+			<LinearLayout
+				android:id="@+id/tabSent"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:gravity="center_horizontal"
+				android:orientation="vertical"
+				android:layout_weight="1">
+				<TextView
+					android:id="@+id/tvTabSent"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="الطلبات المرسلة"
+					android:textSize="18sp"
+					android:textColor="#777777" />
+				<View
+					android:id="@+id/indicatorSent"
+					android:layout_width="match_parent"
+					android:layout_height="3dp"
+					android:layout_marginTop="10dp"
+					android:background="@android:color/transparent" />
+			</LinearLayout>
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear124"
+			android:layout_width="match_parent"
+			android:layout_height="0dp"
+			android:padding="24dp"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/ivEmptyIcon"
+				android:layout_width="90dp"
+				android:layout_height="90dp"
+				android:src="@drawable/pp66_3"
+				android:scaleType="center"
+				android:contentDescription="icon" />
+			<TextView
+				android:id="@+id/tvMainMessage"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="18dp"
+				android:text="لايوجد تقارير حوادث بسيطة"
+				android:textSize="26sp"
+				android:textColor="#000000" />
+			<TextView
+				android:id="@+id/tvSubMessage"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="10dp"
+				android:text="بمجرد حصولك على تقارير الحوادث , سيتم عرضها هنا"
+				android:textSize="18sp"
+				android:textColor="#777777" />
+		</LinearLayout>
+		<Button
+			android:id="@+id/btnCreate"
+			android:layout_width="match_parent"
+			android:layout_height="60dp"
+			android:layout_marginBottom="16dp"
+			android:text="تسجيل حادث بسيط"
+			android:textSize="20sp"
+			android:textColor="#FFFFFF"
+			android:layout_marginStart="22dp"
+			android:layout_marginEnd="22dp"
+			android:backgroundTint="#ff0b7a4b" />
+	</LinearLayout>
+</RelativeLayout>

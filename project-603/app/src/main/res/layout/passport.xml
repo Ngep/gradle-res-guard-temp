@@ -1,0 +1,47 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/rootPassport"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#000000"
+	android:layoutDirection="rtl">
+	<ImageView
+		android:id="@+id/ivPassport"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:src="@drawable/default_image"
+		android:scaleType="fitCenter"
+		android:adjustViewBounds="true"
+		android:layout_centerInParent="true" />
+	<RelativeLayout
+		android:id="@+id/topBarPassport"
+		android:layout_width="match_parent"
+		android:layout_height="56dp"
+		android:background="#000000"
+		android:paddingStart="16dp"
+		android:paddingEnd="16dp"
+		android:layout_alignParentTop="true">
+		<TextView
+			android:id="@+id/ivBack"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:padding="8dp"
+			android:text="➔"
+			android:textSize="22sp"
+			android:textStyle="bold"
+			android:textColor="#FFFFFF"
+			android:layout_alignParentStart="true"
+			android:layout_centerVertical="true" />
+		<TextView
+			android:id="@+id/tvPassportTitle"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="جواز السفر"
+			android:textSize="18sp"
+			android:textStyle="bold"
+			android:textColor="#FFFFFF"
+			android:layout_centerInParent="true" />
+	</RelativeLayout>
+</RelativeLayout>

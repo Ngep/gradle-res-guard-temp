@@ -1,0 +1,246 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#FFFFFF"
+	android:layoutDirection="rtl">
+	<RelativeLayout
+		android:id="@+id/topBarAccident"
+		android:layout_width="match_parent"
+		android:layout_height="60dp"
+		android:background="#FFFFFF"
+		android:paddingStart="16dp"
+		android:paddingEnd="16dp"
+		android:layout_alignParentTop="true">
+		<ImageView
+			android:id="@+id/btnCloseAccident"
+			android:layout_width="26dp"
+			android:layout_height="26dp"
+			android:src="@drawable/ic_left_arrow"
+			android:scaleType="centerInside"
+			android:layout_centerVertical="true"
+			android:layout_alignParentStart="true" />
+		<TextView
+			android:id="@+id/tvAccidentTitle"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="تسجيل حادث بسيط"
+			android:textSize="20sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:layout_centerInParent="true" />
+	</RelativeLayout>
+	<LinearLayout
+		android:id="@+id/tabsLayout"
+		android:layout_width="match_parent"
+		android:layout_height="48dp"
+		android:background="#FFFFFF"
+		android:orientation="horizontal"
+		android:weightSum="2"
+		android:layout_below="@id/topBarAccident">
+		<LinearLayout
+			android:id="@+id/linear12"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<TextView
+				android:id="@+id/textview10"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="الطلبات المستلمة"
+				android:textSize="15sp"
+				android:textStyle="bold"
+				android:textColor="#009A55" />
+			<View
+				android:id="@+id/view13"
+				android:layout_width="match_parent"
+				android:layout_height="3dp"
+				android:layout_marginTop="8dp"
+				android:background="#009A55" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear14"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<TextView
+				android:id="@+id/textview11"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="الطلبات المرسلة"
+				android:textSize="15sp"
+				android:textColor="#888888" />
+		</LinearLayout>
+	</LinearLayout>
+	<LinearLayout
+		android:id="@+id/bottomNavAccident"
+		android:layout_width="match_parent"
+		android:layout_height="64dp"
+		android:background="#FFFFFF"
+		android:gravity="center_horizontal|center_vertical"
+		android:orientation="horizontal"
+		android:weightSum="5"
+		android:elevation="6dp"
+		android:layoutDirection="rtl"
+		android:layout_alignParentBottom="true">
+		<LinearLayout
+			android:id="@+id/linear15"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview7"
+				android:layout_width="25dp"
+				android:layout_height="25dp"
+				android:src="@drawable/pp66_11"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview12"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="الرئيسية"
+				android:textSize="10sp"
+				android:textStyle="bold"
+				android:textColor="#009A55" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear16"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview8"
+				android:layout_width="25dp"
+				android:layout_height="25dp"
+				android:src="@drawable/pp66_7"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview13"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدماتي"
+				android:textSize="10sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear17"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview9"
+				android:layout_width="25dp"
+				android:layout_height="25dp"
+				android:src="@drawable/pp66_6"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview14"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عائلتي"
+				android:textSize="10sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear18"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview10"
+				android:layout_width="25dp"
+				android:layout_height="25dp"
+				android:src="@drawable/pp66_3"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview15"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="العمالة"
+				android:textSize="10sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/linear19"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview11"
+				android:layout_width="25dp"
+				android:layout_height="25dp"
+				android:src="@drawable/pp66_2"
+				android:scaleType="centerInside" />
+			<TextView
+				android:id="@+id/textview16"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="أخرى"
+				android:textSize="10sp"
+				android:textColor="#999999" />
+		</LinearLayout>
+	</LinearLayout>
+	<Button
+		android:id="@+id/btnRegisterAccidentAction"
+		android:layout_width="match_parent"
+		android:layout_height="50dp"
+		android:layout_marginBottom="16dp"
+		android:text="تسجيل حادث بسيط"
+		android:textSize="16sp"
+		android:textStyle="bold"
+		android:textColor="#FFFFFF"
+		android:layout_marginStart="24dp"
+		android:layout_marginEnd="24dp"
+		android:backgroundTint="#0C7A4A"
+		android:layout_above="@id/bottomNavAccident" />
+	<LinearLayout
+		android:id="@+id/linear20"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:padding="24dp"
+		android:gravity="center_horizontal|center_vertical"
+		android:orientation="vertical"
+		android:layout_above="@id/btnRegisterAccidentAction"
+		android:layout_below="@id/tabsLayout">
+		<ImageView
+			android:id="@+id/imageview12"
+			android:layout_width="80dp"
+			android:layout_height="80dp"
+			android:layout_marginBottom="16dp"
+			android:src="@drawable/icon_delivery"
+			android:scaleType="fitCenter" />
+		<TextView
+			android:id="@+id/textview17"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="8dp"
+			android:text="لايوجد تقارير حوادث بسيطة"
+			android:textSize="20sp"
+			android:textStyle="bold"
+			android:textColor="#000000" />
+		<TextView
+			android:id="@+id/textview18"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="بمجرد حصولك على تقارير الحوادث , سيتم عرضها هنا"
+			android:textSize="14sp"
+			android:textColor="#888888" />
+	</LinearLayout>
+</RelativeLayout>

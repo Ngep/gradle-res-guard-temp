@@ -1,0 +1,305 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/rootPassportDetails"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#F5F7F8"
+	android:layoutDirection="rtl">
+	<RelativeLayout
+		android:id="@+id/topBar"
+		android:layout_width="match_parent"
+		android:layout_height="56dp"
+		android:background="#FFFFFF"
+		android:elevation="2dp"
+		android:paddingStart="16dp"
+		android:paddingEnd="16dp"
+		android:layout_alignParentTop="true">
+		<ImageView
+			android:id="@+id/btnBack"
+			android:layout_width="28dp"
+			android:layout_height="28dp"
+			android:padding="4dp"
+			android:background="?attr/selectableItemBackgroundBorderless"
+			android:src="@drawable/ic_left_arrow2"
+			android:scaleType="centerInside"
+			android:layout_alignParentStart="true"
+			android:layout_centerVertical="true" />
+		<TextView
+			android:id="@+id/tvTitle"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="جواز السفر"
+			android:textSize="18sp"
+			android:textStyle="bold"
+			android:textColor="#000000"
+			android:layout_centerInParent="true" />
+	</RelativeLayout>
+	<ScrollView
+		android:id="@+id/scrollContent"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:fillViewport="true"
+		android:layout_below="@id/topBar">
+		<LinearLayout
+			android:id="@+id/linear76"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:padding="16dp"
+			android:orientation="vertical">
+			<LinearLayout
+				android:id="@+id/linear77"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:padding="16dp"
+				android:background="@drawable/bg_card_round_shadow"
+				android:gravity="center_horizontal|center_vertical"
+				android:orientation="vertical"
+				android:elevation="1dp">
+				<TextView
+					android:id="@+id/textview127"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="رصيد العمليات المتوفر"
+					android:textSize="15sp"
+					android:textColor="#000000" />
+				<TextView
+					android:id="@+id/textview128"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="6dp"
+					android:text="0.00 ريال سعودي"
+					android:textSize="16sp"
+					android:textStyle="bold"
+					android:textColor="#777777" />
+			</LinearLayout>
+			<Space
+				android:id="@+id/space78"
+				android:layout_width="match_parent"
+				android:layout_height="16dp" />
+			<LinearLayout
+				android:id="@+id/linear79"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:padding="16dp"
+				android:background="@drawable/bg_card_round_shadow"
+				android:orientation="vertical"
+				android:elevation="1dp">
+				<LinearLayout
+					android:id="@+id/headerRow"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:paddingBottom="12dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+					<ImageView
+						android:id="@+id/imageview2"
+						android:layout_width="28dp"
+						android:layout_height="28dp"
+						android:src="@drawable/passport"
+						android:scaleType="centerInside"
+						android:layout_marginStart="10dp" />
+					<TextView
+						android:id="@+id/tvCardTitle"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:text="جواز سفر عادي"
+						android:textSize="18sp"
+						android:textStyle="bold"
+						android:textColor="#000000"
+						android:layout_weight="1" />
+					<TextView
+						android:id="@+id/ivArrow"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="︿"
+						android:textSize="18sp"
+						android:textColor="#777777" />
+				</LinearLayout>
+				<View
+					android:id="@+id/view38"
+					android:layout_width="match_parent"
+					android:layout_height="1dp"
+					android:background="#E0E0E0" />
+				<LinearLayout
+					android:id="@+id/detailsLayout"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:paddingTop="8dp"
+					android:orientation="vertical">
+					<RelativeLayout
+						android:id="@+id/relativelayout8"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:paddingTop="10dp"
+						android:paddingBottom="10dp">
+						<LinearLayout
+							android:id="@+id/linear39"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="vertical"
+							android:gravity="end"
+							android:layout_alignParentEnd="true">
+							<TextView
+								android:id="@+id/textview129"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:text="رقم الجواز"
+								android:textSize="15sp"
+								android:textStyle="bold"
+								android:textColor="#000000" />
+							<TextView
+								android:id="@+id/tvPassportNumber"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:layout_marginTop="4dp"
+								android:text="L5678942"
+								android:textSize="15sp"
+								android:textColor="#777777" />
+						</LinearLayout>
+						<ImageView
+							android:id="@+id/ivLeftSmallIcon"
+							android:layout_width="26dp"
+							android:layout_height="26dp"
+							android:padding="2dp"
+							android:background="?attr/selectableItemBackgroundBorderless"
+							android:src="@drawable/copy"
+							android:scaleType="centerInside"
+							android:layout_alignParentStart="true"
+							android:layout_centerVertical="true" />
+					</RelativeLayout>
+					<LinearLayout
+						android:id="@+id/linear40"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:paddingTop="10dp"
+						android:paddingBottom="10dp"
+						android:orientation="vertical"
+						android:gravity="end">
+						<TextView
+							android:id="@+id/textview130"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="النوع"
+							android:textSize="15sp"
+							android:textStyle="bold"
+							android:textColor="#000000" />
+						<TextView
+							android:id="@+id/tvType"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="4dp"
+							android:text="عادي"
+							android:textSize="15sp"
+							android:textColor="#777777" />
+					</LinearLayout>
+					<LinearLayout
+						android:id="@+id/linear41"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:paddingTop="10dp"
+						android:paddingBottom="10dp"
+						android:orientation="vertical"
+						android:gravity="end">
+						<TextView
+							android:id="@+id/textview131"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="تاريخ الإصدار"
+							android:textSize="15sp"
+							android:textStyle="bold"
+							android:textColor="#000000" />
+						<TextView
+							android:id="@+id/tvIssueDate"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="4dp"
+							android:text="2014/07/04"
+							android:textSize="15sp"
+							android:textColor="#777777" />
+					</LinearLayout>
+					<LinearLayout
+						android:id="@+id/linear42"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:paddingTop="10dp"
+						android:paddingBottom="10dp"
+						android:orientation="vertical"
+						android:gravity="end">
+						<TextView
+							android:id="@+id/textview132"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="تاريخ الانتهاء"
+							android:textSize="15sp"
+							android:textStyle="bold"
+							android:textColor="#000000" />
+						<TextView
+							android:id="@+id/tvExpiryDate"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="4dp"
+							android:text="2019/09/10"
+							android:textSize="15sp"
+							android:textColor="#777777" />
+					</LinearLayout>
+					<LinearLayout
+						android:id="@+id/linear43"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:paddingTop="10dp"
+						android:paddingBottom="10dp"
+						android:orientation="vertical"
+						android:gravity="end">
+						<TextView
+							android:id="@+id/textview133"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="مدينة الإصدار"
+							android:textSize="15sp"
+							android:textStyle="bold"
+							android:textColor="#000000" />
+						<TextView
+							android:id="@+id/tvCity"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="4dp"
+							android:text="الدمام"
+							android:textSize="15sp"
+							android:textColor="#777777" />
+					</LinearLayout>
+					<LinearLayout
+						android:id="@+id/linear44"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:paddingTop="10dp"
+						android:paddingBottom="10dp"
+						android:orientation="vertical"
+						android:gravity="end">
+						<TextView
+							android:id="@+id/textview134"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="الحالة"
+							android:textSize="15sp"
+							android:textStyle="bold"
+							android:textColor="#000000" />
+						<TextView
+							android:id="@+id/tvStatus"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="4dp"
+							android:text="● استبدال"
+							android:textSize="15sp"
+							android:textColor="#0B7D4A" />
+					</LinearLayout>
+				</LinearLayout>
+			</LinearLayout>
+			<Space
+				android:id="@+id/space86"
+				android:layout_width="match_parent"
+				android:layout_height="60dp" />
+		</LinearLayout>
+	</ScrollView>
+</RelativeLayout>

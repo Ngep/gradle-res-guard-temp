@@ -1,0 +1,23 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/layoutLoadingOverlay"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#FFFFFF"
+	android:gravity="center_horizontal|center_vertical"
+	android:visibility="gone"
+	android:clickable="true"
+	android:focusable="true"
+	android:elevation="16dp"
+	android:tag="keepColor">
+	<pl.droidsonroids.gif.GifImageView
+		android:id="@+id/gifLoadingAnimation"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:background="#FFFFFF"
+		android:clickable="false"
+		android:focusable="false"
+		android:contentDescription="جاريالتحميل" />
+</RelativeLayout>

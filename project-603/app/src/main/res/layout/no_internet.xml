@@ -1,0 +1,76 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/rootNoInternet"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#FFFFFF"
+	android:padding="24dp"
+	android:layoutDirection="rtl"
+	android:tag="keepColor"
+	android:clickable="true"
+	android:focusable="true"
+	android:visibility="visible"
+	tools:visibility="visible">
+	<LinearLayout
+		android:id="@+id/cardNoInternet"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:paddingLeft="24dp"
+		android:paddingTop="32dp"
+		android:paddingRight="24dp"
+		android:paddingBottom="28dp"
+		android:background="@drawable/bg_card_no_internet"
+		android:gravity="center_horizontal"
+		android:orientation="vertical"
+		android:tag="keepColor"
+		android:elevation="4dp"
+		android:visibility="visible"
+		tools:visibility="visible"
+		android:layout_centerInParent="true">
+		<ImageView
+			android:id="@+id/ivWarningNoInternet"
+			android:layout_width="72dp"
+			android:layout_height="66dp"
+			android:src="@drawable/ic_warning_triangle"
+			android:scaleType="fitCenter"
+			android:tag="keepColor"
+			android:contentDescription="@null" />
+		<TextView
+			android:id="@+id/textview79"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="20dp"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="حدث خطأ"
+			android:textSize="22sp"
+			android:textStyle="bold"
+			android:textColor="#111111"
+			android:tag="keepColor" />
+		<TextView
+			android:id="@+id/textview80"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="12dp"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="يبدو أنك حالياً غير متصل. الرجاء التحقق من إعدادات الاتصال والمحاولة مرة أخرى"
+			android:textSize="15sp"
+			android:textColor="#555555"
+			android:lineSpacingExtra="4dp"
+			android:tag="keepColor" />
+		<TextView
+			android:id="@+id/btnOkNoInternet"
+			android:layout_width="match_parent"
+			android:layout_height="48dp"
+			android:layout_marginTop="26dp"
+			android:background="@drawable/bg_btn_ok_outline"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="موافق"
+			android:textSize="16sp"
+			android:textStyle="bold"
+			android:textColor="#0C7A4A"
+			android:tag="keepColor"
+			android:focusable="true" />
+	</LinearLayout>
+</RelativeLayout>

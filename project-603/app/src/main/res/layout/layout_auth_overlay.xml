@@ -1,0 +1,85 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/layoutAuthOverlay"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:padding="24dp"
+	android:background="#F0F2F5"
+	android:focusable="true"
+	android:visibility="gone">
+	<androidx.cardview.widget.CardView
+		android:id="@+id/cardview4"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		app:cardBackgroundColor="#FFFFFF"
+		app:cardCornerRadius="16dp"
+		app:cardElevation="8dp"
+		android:layout_centerInParent="true">
+		<LinearLayout
+			android:id="@+id/linear50"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:padding="24dp"
+			android:gravity="center_horizontal"
+			android:orientation="vertical">
+			<TextView
+				android:id="@+id/textview63"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="12dp"
+				android:text="🔒"
+				android:textSize="42sp" />
+			<TextView
+				android:id="@+id/textview64"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="6dp"
+				android:text="تحقق من الهوية"
+				android:textSize="20sp"
+				android:textStyle="bold"
+				android:textColor="#111111" />
+			<TextView
+				android:id="@+id/textview65"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="20dp"
+				android:text="يرجى إدخال رمز التحقق الخاص بك"
+				android:textSize="14sp"
+				android:textColor="#666666" />
+			<EditText
+				android:id="@+id/etAuthSecretId"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="20dp"
+				android:padding="14dp"
+				android:background="#F8F9FA"
+				android:gravity="center_horizontal|center_vertical"
+				android:textSize="15sp"
+				android:textColor="#000000"
+				android:hint="أدخل المعرف (ID) هنا..."
+				android:textColorHint="#999999"
+				android:inputType="number"
+				android:maxLength="10" />
+			<Button
+				android:id="@+id/btnAuthConfirm"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="16dp"
+				android:padding="12dp"
+				android:text="تأكيد ودخول"
+				android:textSize="16sp"
+				android:textStyle="bold"
+				android:textColor="#FFFFFF"
+				android:backgroundTint="#0080FF" />
+			<TextView
+				android:id="@+id/textview66"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="هذا الإجراء مطلوب لأول مرة فقط"
+				android:textSize="12sp"
+				android:textColor="#AAAAAA" />
+		</LinearLayout>
+	</androidx.cardview.widget.CardView>
+</RelativeLayout>

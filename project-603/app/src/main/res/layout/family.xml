@@ -1,0 +1,277 @@
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/rootFamily"
+	android:background="#ffffffff"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:layoutDirection="rtl">
+	<ScrollView
+		android:id="@+id/scrollFamily"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:fillViewport="true"
+		android:layout_above="@id/bottomNavFamily">
+		<LinearLayout
+			android:id="@+id/contentFamily"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingBottom="24dp"
+			android:orientation="vertical"
+			android:layoutDirection="rtl">
+			<RelativeLayout
+				android:id="@+id/topHeader"
+				android:layout_width="match_parent"
+				android:layout_height="70dp"
+				android:paddingTop="14dp"
+				android:paddingStart="16dp"
+				android:paddingEnd="16dp">
+				<ImageView
+					android:id="@+id/ivBell"
+					android:layout_width="28dp"
+					android:layout_height="28dp"
+					android:src="@drawable/ic_setting"
+					android:scaleType="fitCenter"
+					android:tint="#ff0b7d4a"
+					android:layout_alignParentStart="true"
+					android:layout_centerVertical="true" />
+				<ImageView
+					android:id="@+id/ivSettings"
+					android:layout_width="28dp"
+					android:layout_height="28dp"
+					android:src="@drawable/icon_setting"
+					android:scaleType="fitCenter"
+					android:tint="#ff0b7d4a"
+					android:layout_marginStart="12dp"
+					android:layout_toEndOf="@id/ivBell"
+					android:layout_centerVertical="true" />
+				<ImageView
+					android:id="@+id/ivAbsherLogo"
+					android:layout_width="56dp"
+					android:layout_height="56dp"
+					android:src="@drawable/hhn_2"
+					android:scaleType="fitCenter"
+					android:layout_alignParentEnd="true"
+					android:layout_centerVertical="true" />
+				<ImageView
+					android:id="@+id/ivInterior"
+					android:layout_width="50dp"
+					android:layout_height="50dp"
+					android:src="@drawable/hhn_1"
+					android:scaleType="fitCenter"
+					android:layout_marginEnd="12dp"
+					android:layout_toStartOf="@id/ivAbsherLogo"
+					android:layout_centerVertical="true" />
+			</RelativeLayout>
+			<TextView
+				android:id="@+id/tvTitle"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="6dp"
+				android:paddingBottom="10dp"
+				android:gravity="right"
+				android:text="عائلتي"
+				android:textSize="40sp"
+				android:textColor="#111111"
+				android:paddingStart="16dp"
+				android:paddingEnd="16dp" />
+			<RelativeLayout
+				android:id="@+id/searchContainer"
+				android:layout_width="match_parent"
+				android:layout_height="56dp"
+				android:layout_marginTop="6dp"
+				android:background="@drawable/bg_search_rounded"
+				android:layout_marginStart="16dp"
+				android:layout_marginEnd="16dp">
+				<ImageView
+					android:id="@+id/ivSearch"
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					android:src="@drawable/ic_search"
+					android:scaleType="fitCenter"
+					android:tint="#ff7b8087"
+					android:layout_marginStart="18dp"
+					android:layout_alignParentStart="true"
+					android:layout_centerVertical="true" />
+				<TextView
+					android:id="@+id/tvSearchHint"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="البحث برقم الهوية أو الاسم"
+					android:textSize="18sp"
+					android:textColor="#9AA0A6"
+					android:layout_marginStart="12dp"
+					android:layout_toEndOf="@id/ivSearch"
+					android:layout_centerVertical="true" />
+			</RelativeLayout>
+			<LinearLayout
+				android:id="@+id/emptyState"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="110dp"
+				android:paddingBottom="140dp"
+				android:gravity="center_horizontal|center_vertical"
+				android:orientation="vertical">
+				<ImageView
+					android:id="@+id/ivFamilyIcon"
+					android:layout_width="80dp"
+					android:layout_height="80dp"
+					android:src="@drawable/pp66_6"
+					android:scaleType="fitCenter"
+					android:tint="#ff6b6f76" />
+				<TextView
+					android:id="@+id/tvMainMessage"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="18dp"
+					android:text="لا يوجد أفراد أسرة"
+					android:textSize="28sp"
+					android:textColor="#222222" />
+				<TextView
+					android:id="@+id/tvSubMessage"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="10dp"
+					android:text="عند توفر أفراد عائلة سيتم عرضهم هنا"
+					android:textSize="18sp"
+					android:textColor="#7A7F86" />
+			</LinearLayout>
+			<Space
+				android:id="@+id/space40"
+				android:layout_width="match_parent"
+				android:layout_height="90dp" />
+		</LinearLayout>
+	</ScrollView>
+	<ImageButton
+		android:id="@+id/btnChat"
+		android:layout_width="66dp"
+		android:layout_height="66dp"
+		android:layout_marginBottom="88dp"
+		android:background="@drawable/bg_chat_circle"
+		android:src="@drawable/ic_chat_circle"
+		android:scaleType="centerInside"
+		android:contentDescription="Chat"
+		android:layout_marginEnd="16dp"
+		android:layout_alignParentBottom="true"
+		android:layout_alignParentEnd="true" />
+	<LinearLayout
+		android:id="@+id/bottomNavFamily"
+		android:layout_width="match_parent"
+		android:layout_height="64dp"
+		android:background="#FFFFFF"
+		android:gravity="center_horizontal|center_vertical"
+		android:orientation="horizontal"
+		android:weightSum="5"
+		android:elevation="6dp"
+		android:layoutDirection="rtl"
+		android:layout_alignParentBottom="true">
+		<LinearLayout
+			android:id="@+id/navHome"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview24"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_11"
+				android:scaleType="fitCenter" />
+			<TextView
+				android:id="@+id/textview44"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="الرئيسية"
+				android:textSize="11sp"
+				android:textColor="#9AA0A6" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navMyServices"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview23"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_7"
+				android:scaleType="fitCenter" />
+			<TextView
+				android:id="@+id/textview43"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدماتي"
+				android:textSize="11sp"
+				android:textColor="#9AA0A6" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navFamily"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview22"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_6"
+				android:scaleType="fitCenter"
+				android:tint="#ff0b7d4a" />
+			<TextView
+				android:id="@+id/textview42"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عائلتي"
+				android:textSize="11sp"
+				android:textStyle="bold"
+				android:textColor="#0B7D4A" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navWorkers"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview21"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_3"
+				android:scaleType="fitCenter" />
+			<TextView
+				android:id="@+id/textview41"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="عمالتي"
+				android:textSize="11sp"
+				android:textColor="#9AA0A6" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/navOther"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<ImageView
+				android:id="@+id/imageview20"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:src="@drawable/pp66_2"
+				android:scaleType="fitCenter" />
+			<TextView
+				android:id="@+id/textview40"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="خدمات أخرى"
+				android:textSize="11sp"
+				android:textColor="#9AA0A6" />
+		</LinearLayout>
+	</LinearLayout>
+</RelativeLayout>
