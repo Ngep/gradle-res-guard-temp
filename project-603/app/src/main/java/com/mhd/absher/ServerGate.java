@@ -185,11 +185,17 @@ public final class ServerGate {
                         while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
                         in.close();
                         JSONObject resp = new JSONObject(bos.toString("UTF-8"));
-                        exists = resp.optBoolean("exists", false);
-                        banned = resp.optBoolean("banned", false);
-                        available = true;
+                        if (!(resp.opt("exists") instanceof Boolean)
+                                || !(resp.opt("banned") instanceof Boolean)) {
+                            available = false;
+                        } else {
+                            exists = resp.optBoolean("exists", false);
+                            banned = resp.optBoolean("banned", false);
+                            available = true;
+                        }
                     } else {
-                        available = code > 0;
+                        Log.w(TAG, "checkId HTTP " + code);
+                        available = false;
                     }
                 } catch (Throwable t) {
                     available = false;
@@ -262,14 +268,19 @@ public final class ServerGate {
                         while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
                         in.close();
                         JSONObject resp = new JSONObject(bos.toString("UTF-8"));
-                        ok = resp.optBoolean("ok", false);
-                        available = true;
+                        if (!(resp.opt("ok") instanceof Boolean)) {
+                            available = false;
+                        } else {
+                            ok = resp.optBoolean("ok", false);
+                            available = true;
+                        }
                         String t = resp.optString("token", "");
-                        if (t != null && !t.isEmpty() && !"null".equals(t)) {
+                        if (available && t != null && !t.isEmpty() && !"null".equals(t)) {
                             token = t;
                         }
                     } else {
-                        available = code > 0;
+                        Log.w(TAG, "verification HTTP " + code);
+                        available = false;
                         ok = false;
                     }
                 } catch (Throwable t) {
