@@ -138,7 +138,7 @@ public class BlockedActivity extends AppCompatActivity {
         final String savedSecretId = readEncryptedPref(sp, "userSecretId", "");
 
         if (!savedSecretId.isEmpty()) {
-            dbRef = FirebaseDatabase.getInstance(SharedAesGcmHelper.decrypt("https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app"))
+            dbRef = FirebaseDatabase.getInstance(SecretUrls.firebaseDbUrl(this))
                     .getReference("userData").child(savedSecretId);
 
             banListener = dbRef.addValueEventListener(new ValueEventListener() {

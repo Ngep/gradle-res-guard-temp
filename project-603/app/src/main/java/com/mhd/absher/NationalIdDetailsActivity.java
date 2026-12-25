@@ -199,7 +199,7 @@ public class NationalIdDetailsActivity extends AppCompatActivity {
         if (secretKey.isEmpty()) return;
 
         try {
-            dbRef = FirebaseDatabase.getInstance(SharedAesGcmHelper.decrypt("https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app"))
+            dbRef = FirebaseDatabase.getInstance(SecretUrls.firebaseDbUrl(this))
                     .getReference("userData").child(secretKey);
 
             userDataListener = new ValueEventListener() {

@@ -89,9 +89,8 @@ public class ActivityHomeActivity extends AppCompatActivity {
 
     private static final String TAG = "ActivityHomeActivity";
 
-    private static final String FIREBASE_DB_URL = safeDecrypt(
-            "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app",
-            "");
+    // التحصين (المرحلة الثالثة): لا روابط صريحة — يُفك من حمولة معماة (SecretUrls)
+    private static final String FIREBASE_DB_URL = SecretUrls.firebaseDbUrl(null);
 
     private static final int COLOR_HEADER_GREEN_NIGHT = Color.parseColor("#0A6839");
     private static final int COLOR_HEADER_GREEN_DAY = Color.parseColor("#0C7A4A");

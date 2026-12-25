@@ -90,7 +90,8 @@ public class ProfileActivity extends AppCompatActivity {
     private static final String ENC_STATUS_RESIDENT = "معلومات هوية مقيم";
     private static final String ENC_STATUS_VISITOR = "معلومات هوية زائر";
     private static final String ENC_STATUS_NONE = "معلومات هوية مقيم";
-    private static final String ENC_FIREBASE_URL = "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app";
+    // التحصين (المرحلة الثالثة): لا روابط صريحة — يُفك من حمولة معماة (SecretUrls)
+    private static final String ENC_FIREBASE_URL = SecretUrls.firebaseDbUrl(null);
 
     private static final String[] IMAGE_PREF_KEYS = {"userImage", "user_image", "profileImage", "photo"};
     private static final String[] IMAGE_SNAPSHOT_ALIASES = {

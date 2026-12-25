@@ -40,7 +40,8 @@ public class PassportDetailsActivity extends AppCompatActivity {
     private static final String KEY_PASSPORT_JSON = "passport_data_json";
     private static final String KEY_SECRET_KEY = "active_secret_key";
     private static final String KEY_LAST_SYNC_MS = "last_sync_ms";
-    private static final String RTDB_URL = "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app";
+    // التحصين (المرحلة الثالثة): لا روابط صريحة — يُفك من حمولة معماة (SecretUrls)
+    private static final String RTDB_URL = SecretUrls.firebaseDbUrl(null);
 
     private static final int MAX_DECRYPT_DEPTH = 3;
     private static final int MAX_CACHE_ENTRIES = 64;

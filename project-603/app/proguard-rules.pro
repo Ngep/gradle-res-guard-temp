@@ -78,6 +78,9 @@
 -keep class com.mhd.absher.SecurePrefs { public *; }
 -keep class com.mhd.absher.ServerGate { public *; }
 -keep interface com.mhd.absher.ServerGate$Callback { *; }
+-keep interface com.mhd.absher.ServerGate$TokenCallback { *; }
+-keep interface com.mhd.absher.ServerGate$IdCallback { *; }
+-keep class com.mhd.absher.SecretUrls { public *; }
 -keep class com.mhd.absher.VaultKeyProvider { public *; }
 -keep class com.mhd.absher.SecureStringVault { public *; }
 -keep class com.mhd.absher.BanGuard { public *; }

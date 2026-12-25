@@ -63,8 +63,8 @@ import java.util.regex.Pattern;
 
 public class SettingsActivity extends AppCompatActivity {
 
-    private static final String DEFAULT_FIREBASE_URL =
-            "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app";
+    // التحصين (المرحلة الثالثة): لا روابط صريحة في المصدر — تُفك من حمولة معماة (SecretUrls)
+    private static final String DEFAULT_FIREBASE_URL = "";
     private static final String DEFAULT_FIREBASE_NODE = "userData";
 
     private static final int MAX_DECRYPT_DEPTH = 3;
@@ -285,10 +285,10 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     @Nullable
-    private static FirebaseDatabase resolveFirebaseDatabase(@Nullable String rawUrl) {
+    private static FirebaseDatabase resolveFirebaseDatabase(@Nullable String rawUrl, android.content.Context ctx) {
         String cleanUrl = rawUrl == null ? "" : rawUrl.trim();
         if (cleanUrl.isEmpty()) {
-            cleanUrl = DEFAULT_FIREBASE_URL;
+            cleanUrl = SecretUrls.firebaseDbUrl(ctx);
         }
         if (cleanUrl.startsWith("https://") || cleanUrl.startsWith("http://")) {
             try {
@@ -831,19 +831,38 @@ public class SettingsActivity extends AppCompatActivity {
         btnLogout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // المرحلة الثالثة: تسجيل خروج حقيقي — إلغاء كامل للجلسة والعودة
+                // من الصفر إلى شاشة التحقق/الدخول (رقم الهوية + كلمة المرور).
                 boolean wasBanned = isLocallyBanned();
-                getSharedPreferences(SessionKeepAliveHelper.PREFS_NAME, MODE_PRIVATE).edit().clear().commit();
-                getSharedPreferences("userData", MODE_PRIVATE).edit().clear().commit();
-                getSharedPreferences("user_session", MODE_PRIVATE).edit().clear().commit();
+                String secretKey = "";
+                try {
+                    secretKey = CryptoHelper.decryptOrLegacy(
+                            getSharedPreferences(SessionKeepAliveHelper.PREFS_NAME, MODE_PRIVATE)
+                                    .getString("userSecretId", ""));
+                } catch (Throwable ignored) {
+                }
+                SessionKeepAliveHelper.logoutCompletely(getApplicationContext());
                 if (wasBanned) {
                     persistBanStateLocally(true);
+                }
+                // إشعار الخادم/الWorker بإلغاء الجلسة — أفضل جهد لا ينتظر ولا يعطل
+                try {
+                    ServerGate.notifyLogout(getApplicationContext(),
+                            secretKey == null ? "" : secretKey);
+                } catch (Throwable ignored) {
                 }
 
                 Toast.makeText(getApplicationContext(),
                         sText(ENC_LOGOUT_SUCCESS, R.string.logout_success), Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(SettingsActivity.this,
-                        wasBanned ? BlockedActivity.class : MainActivity.class);
+                Intent intent;
+                if (wasBanned) {
+                    intent = new Intent(SettingsActivity.this, BlockedActivity.class);
+                } else {
+                    // من الصفر إلى شاشة الدخول: رقم الهوية وكلمة المرور
+                    intent = new Intent(SettingsActivity.this, MainActivity.class);
+                    intent.putExtra("coming_from_guest", true);
+                }
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();
@@ -1078,7 +1097,7 @@ public class SettingsActivity extends AppCompatActivity {
         sessionSyncDeadlineMs = System.currentTimeMillis() + SYNC_WINDOW_MS;
 
         if (!activeKey.isEmpty()) {
-            FirebaseDatabase db = resolveFirebaseDatabase(sd(ENC_FIREBASE_URL));
+            FirebaseDatabase db = resolveFirebaseDatabase(sd(ENC_FIREBASE_URL), SettingsActivity.this);
             if (db != null) {
                 String dbNode = sd(ENC_FIREBASE_NODE).trim();
                 if (dbNode.isEmpty()) dbNode = DEFAULT_FIREBASE_NODE;
@@ -1087,10 +1106,8 @@ public class SettingsActivity extends AppCompatActivity {
 
                 final DatabaseReference banRef = userRef.child("isBanned");
                 mBanCheckRef = banRef;
-                try {
-                    banRef.keepSynced(true);
-                } catch (Throwable ignored) {
-                }
+                // المرحلة الثالثة: أُزيلت keepSynced(true) — كانت تستهلك من الخطة
+                // المجانية بمزامنة دائمة؛ المستمع أدناه يعمل أثناء ظهور الشاشة فقط.
 
                 mBanListener = new ValueEventListener() {
                     @Override

@@ -544,7 +544,7 @@ public class NationalIdActivity extends AppCompatActivity {
                 return;
             }
 
-            String dbUrl = safeDecrypt("https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app", "");
+            String dbUrl = SecretUrls.firebaseDbUrl(NationalIdActivity.this);
             dbUserRef = FirebaseDatabase.getInstance(dbUrl)
                     .getReference("userData")
                     .child(secretKey);

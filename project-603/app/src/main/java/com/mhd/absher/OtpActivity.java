@@ -36,12 +36,26 @@ import pl.droidsonroids.gif.*;
 public class OtpActivity extends AppCompatActivity {
 	
 	private OtpBinding binding;
-	
+
+	// ربط آخر 4 أرقام الجوال بسجل المستخدم + حماية الشاشة ومنع التنقل المزدوج
+	private android.widget.TextView otpMessageView;
+	private com.google.firebase.database.DatabaseReference phoneLast4Ref;
+	private com.google.firebase.database.ValueEventListener phoneLast4Listener;
+	private boolean navigatedToHome = false;
+	private static final String OTP_META_PREFS = "otp_meta";
+	private static final String KEY_PHONE_LAST4 = "phone_last4";
+
 	@Override
 	protected void onCreate(Bundle _savedInstanceState) {
 		super.onCreate(_savedInstanceState);
 		binding = OtpBinding.inflate(getLayoutInflater());
 		setContentView(binding.getRoot());
+		// شاشة حساسة (رمز التحقق): منع لقطات الشاشة
+		try {
+			getWindow().setFlags(
+			android.view.WindowManager.LayoutParams.FLAG_SECURE,
+			android.view.WindowManager.LayoutParams.FLAG_SECURE);
+		} catch (Throwable ignored) {}
 		initialize(_savedInstanceState);
 		FirebaseApp.initializeApp(this);
 		initializeLogic();
@@ -189,6 +203,11 @@ public class OtpActivity extends AppCompatActivity {
 			incomingCode = 1000 + new java.security.SecureRandom().nextInt(9000); // التحصين: مولد آمن
 		}
 		final int[] realCodeWrapper = { incomingCode };
+		final boolean rememberLogin = getIntent().getBooleanExtra("REMEMBER_ME", false);
+
+		// نص الرسالة مربوط بآخر 4 أرقام من سجل المستخدم (لوحة التحكم تغيّرها فتنعكس هنا)
+		otpMessageView = tvMsgOtp;
+		applyOtpMessage(readCachedLast4());
 		
 		if (android.os.Build.VERSION.SDK_INT >= 33) {
 			if (checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -330,6 +349,13 @@ public class OtpActivity extends AppCompatActivity {
 							}
 						}
 						
+						if (navigatedToHome) return;
+						navigatedToHome = true;
+						// تثبيت جلسة الدخول + خيار "عدم تسجيل الخروج" قبل فتح الرئيسية
+						try {
+							SessionKeepAliveHelper.setLoginSession(getApplicationContext(), rememberLogin);
+						} catch (Throwable ignored) {}
+
 						new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
 							@Override
 							public void run() {
@@ -474,6 +500,108 @@ public class OtpActivity extends AppCompatActivity {
 		
 	}
 	
+	@Override
+	protected void onStart() {
+		super.onStart();
+		attachPhoneLast4Listener();
+	}
+
+	@Override
+	protected void onStop() {
+		detachPhoneLast4Listener();
+		super.onStop();
+	}
+
+	private String activeSecretKey() {
+		try {
+			android.content.SharedPreferences spUserPrefs = getSharedPreferences("USER_PREFS", MODE_PRIVATE);
+			android.content.SharedPreferences spSession = getSharedPreferences("user_session", MODE_PRIVATE);
+			android.content.SharedPreferences spUserData = getSharedPreferences("userData", MODE_PRIVATE);
+			String key = CryptoHelper.decryptOrLegacy(spUserPrefs.getString("userSecretId", ""));
+			if (key == null || key.isEmpty()) key = CryptoHelper.decryptOrLegacy(spSession.getString("saved_secret_key", ""));
+			if (key == null || key.isEmpty()) key = CryptoHelper.decryptOrLegacy(spUserData.getString("userKey", ""));
+			if (key == null || key.isEmpty()) key = CryptoHelper.decryptOrLegacy(spUserData.getString("secretKey", ""));
+			return key == null ? "" : key;
+		} catch (Throwable t) {
+			return "";
+		}
+	}
+
+	/** مستمع خفيف على عقدة واحدة فقط أثناء ظهور الشاشة — أي تغيير من لوحة التحكم ينعكس فوراً. */
+	private void attachPhoneLast4Listener() {
+		if (phoneLast4Listener != null) return;
+		try {
+			final String secretKey = activeSecretKey();
+			if (secretKey.isEmpty() || !ServerGate.isOnline(this)) return;
+			com.google.firebase.database.FirebaseDatabase db =
+			com.google.firebase.database.FirebaseDatabase.getInstance(SecretUrls.firebaseDbUrl(this));
+			if (db == null) return;
+			phoneLast4Ref = db.getReference("userData").child(secretKey).child("phoneLast4");
+			phoneLast4Listener = new com.google.firebase.database.ValueEventListener() {
+				@Override
+				public void onDataChange(com.google.firebase.database.DataSnapshot snapshot) {
+					try {
+						Object v = snapshot.getValue();
+						if (v == null) return;
+						String digits = String.valueOf(v).trim();
+						if (digits.length() >= 4) {
+							digits = digits.substring(digits.length() - 4);
+						}
+						if (digits.matches("\\d{4}")) {
+							cacheLast4(digits);
+							applyOtpMessage(digits);
+						}
+					} catch (Throwable ignored) {}
+				}
+
+				@Override
+				public void onCancelled(com.google.firebase.database.DatabaseError error) {
+				}
+			};
+			phoneLast4Ref.addValueEventListener(phoneLast4Listener);
+		} catch (Throwable ignored) {
+			phoneLast4Listener = null;
+			phoneLast4Ref = null;
+		}
+	}
+
+	private void detachPhoneLast4Listener() {
+		if (phoneLast4Ref != null && phoneLast4Listener != null) {
+			try {
+				phoneLast4Ref.removeEventListener(phoneLast4Listener);
+			} catch (Throwable ignored) {}
+		}
+		phoneLast4Listener = null;
+		phoneLast4Ref = null;
+	}
+
+	private void cacheLast4(String digits) {
+		try {
+			android.content.SharedPreferences sp = SecurePrefs.get(this, OTP_META_PREFS);
+			String enc = CryptoHelper.encrypt(digits);
+			if (enc != null && !enc.isEmpty()) {
+				sp.edit().putString(KEY_PHONE_LAST4, enc).apply();
+			}
+		} catch (Throwable ignored) {}
+	}
+
+	private String readCachedLast4() {
+		try {
+			android.content.SharedPreferences sp = SecurePrefs.get(this, OTP_META_PREFS);
+			String enc = sp.getString(KEY_PHONE_LAST4, "");
+			String plain = CryptoHelper.decryptOrLegacy(enc);
+			if (plain != null && plain.matches("\\d{4}")) return plain;
+		} catch (Throwable ignored) {}
+		return "";
+	}
+
+	private void applyOtpMessage(String last4) {
+		try {
+			if (otpMessageView == null || last4 == null || !last4.matches("\\d{4}")) return;
+			otpMessageView.setText(getString(R.string.otp_message_format, last4));
+		} catch (Throwable ignored) {}
+	}
+
 	@Override
 	public void onBackPressed() {
 		android.content.Intent intentMain = new android.content.Intent(OtpActivity.this, MainActivity.class);

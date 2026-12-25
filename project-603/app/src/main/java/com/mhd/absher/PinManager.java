@@ -38,6 +38,7 @@ public final class PinManager {
     private static final String KEY_SALT = "pin_salt";
     private static final String KEY_FAILS = "pin_fails";
     private static final String KEY_LOCK_UNTIL = "pin_lock_until";
+    private static final String KEY_SEAL = "pin_seal_hmac";
 
     private static final int PIN_LENGTH = 6;
     private static final int ITERATIONS = 150000;
@@ -51,6 +52,8 @@ public final class PinManager {
     public static final int RESULT_LOCKED = 2;
     public static final int RESULT_NOT_SET = 3;
     public static final int RESULT_ERROR = 4;
+    /** رُصد عبث في مخزن الرمز (فشل ختم HMAC) — مُسح الرمز ويجب إنشاء رمز جديد. */
+    public static final int RESULT_TAMPERED = 5;
 
     private PinManager() {
     }
@@ -103,12 +106,19 @@ public final class PinManager {
             new SecureRandom().nextBytes(salt);
             String hash = pbkdf2(pin, salt);
             if (hash == null) return false;
-            boolean ok = prefs(ctx).edit()
+            String saltB64 = Base64.encodeToString(salt, Base64.NO_WRAP);
+            String seal = computeSeal(ctx, hash, saltB64);
+            SharedPreferences.Editor ed = prefs(ctx).edit()
                     .putString(KEY_HASH, hash)
-                    .putString(KEY_SALT, Base64.encodeToString(salt, Base64.NO_WRAP))
+                    .putString(KEY_SALT, saltB64)
                     .putInt(KEY_FAILS, 0)
-                    .remove(KEY_LOCK_UNTIL)
-                    .commit();
+                    .remove(KEY_LOCK_UNTIL);
+            if (seal != null) {
+                ed.putString(KEY_SEAL, seal);
+            } else {
+                ed.remove(KEY_SEAL);
+            }
+            boolean ok = ed.commit();
             return ok;
         } catch (Throwable t) {
             Log.e(TAG, "setPin failed", t);
@@ -128,6 +138,20 @@ public final class PinManager {
             }
             long lockUntil = sp.getLong(KEY_LOCK_UNTIL, 0L);
             if (System.currentTimeMillis() < lockUntil) return RESULT_LOCKED;
+
+            // ختم السلامة (المرحلة الثالثة): أي تعديل مباشر على ملفات التخزين
+            // (Termux/MT Manager) يكسر الختم فيُمسح الرمز ويُبلَّغ عن العبث.
+            String storedSeal = sp.getString(KEY_SEAL, null);
+            String expectedSeal = computeSeal(ctx, hash, saltB64);
+            if (expectedSeal != null) {
+                if (storedSeal == null || storedSeal.isEmpty()) {
+                    // ترحيل تثبيتات قديمة بلا ختم: نختمها الآن
+                    sp.edit().putString(KEY_SEAL, expectedSeal).apply();
+                } else if (!constantTimeEquals(storedSeal, expectedSeal)) {
+                    clear(ctx);
+                    return RESULT_TAMPERED;
+                }
+            }
 
             byte[] salt = Base64.decode(saltB64, Base64.NO_WRAP);
             String actual = pbkdf2(pin, salt);
@@ -169,6 +193,31 @@ public final class PinManager {
         try {
             prefs(ctx).edit().clear().apply();
         } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * ختم HMAC-SHA256 فوق (hash|salt) بمفتاح مشتق من مفتاح الخزنة الخاص بالتثبيت
+     * (عشوائي داخل AndroidKeyStore — لا يمكن لمهاجم خارجي حسابه). يُرجع null
+     * إن تعذر Keystore، وعندها يُتخطى الختم بأمان (لا نقفل المستخدم خارج تطبيقه).
+     */
+    private static String computeSeal(Context ctx, String hash, String saltB64) {
+        try {
+            char[] pass = VaultKeyProvider.getPassChars(ctx);
+            if (pass == null || pass.length == 0) return null;
+            byte[] keyBytes = new byte[pass.length];
+            for (int i = 0; i < pass.length; i++) keyBytes[i] = (byte) pass[i];
+            try {
+                javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+                mac.init(new javax.crypto.spec.SecretKeySpec(keyBytes, "HmacSHA256"));
+                byte[] tag = mac.doFinal((hash + "|" + saltB64).getBytes("UTF-8"));
+                return Base64.encodeToString(tag, Base64.NO_WRAP);
+            } finally {
+                java.util.Arrays.fill(keyBytes, (byte) 0);
+                java.util.Arrays.fill(pass, '\0');
+            }
+        } catch (Throwable t) {
+            return null;
         }
     }
 

@@ -105,7 +105,8 @@ public class DigitalDocumentsActivity extends AppCompatActivity {
     // التحصين: مفتاح تشفير الأصول مُوحَّد الآن في CardKeyStore.getAssetObfuscationKey()
     private static final byte[] CARD_AES_KEY = CardKeyStore.getAssetObfuscationKey();
 
-    private static final String ENC_FIREBASE_URL = "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app";
+    // التحصين (المرحلة الثالثة): لا روابط صريحة — يُفك من حمولة معماة (SecretUrls)
+    private static final String ENC_FIREBASE_URL = SecretUrls.firebaseDbUrl(null);
     private static final String ENC_UPDATE_PREFIX = "آخر تحديث تم في ";
     private static final String ENC_TITLE_RESIDENT = "هوية مقيم";
     private static final String ENC_TITLE_VISITOR = "هوية زائر";

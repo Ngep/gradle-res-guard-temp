@@ -35,6 +35,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -64,8 +65,7 @@ public class GuestServicesActivity extends AppCompatActivity {
 
     private static final String TAG = "GuestServices";
 
-    private static final String DB_URL =
-            "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app";
+    // التحصين (المرحلة الثالثة): لا روابط صريحة في المصدر — تُفك من حمولة معماة (SecretUrls)
     private static final String PREFS_NAME = "guest_prefs";
     private static final String KEY_ID = "secret_id";
     private static final String ID_REGEX = "[^.#$\\[\\]/\\s]{1,128}";
@@ -156,6 +156,8 @@ public class GuestServicesActivity extends AppCompatActivity {
     private String mPinSetupFirst = null;
     private final View[] mPinDots = new View[PIN_LENGTH];
     private GifDrawable mGif;
+    private boolean mShowAllExpanded;
+    private LinearLayout mExpandedServicesList;
 
     private final View.OnClickListener mClick = new View.OnClickListener() {
         @Override
@@ -199,12 +201,9 @@ public class GuestServicesActivity extends AppCompatActivity {
         try {
             initVault();
 
-            if (getWindow() != null) {
-                getWindow().setFlags(
-                        WindowManager.LayoutParams.FLAG_SECURE,
-                        WindowManager.LayoutParams.FLAG_SECURE
-                );
-            }
+            // المرحلة الثالثة: أُزيلت حماية لقطة الشاشة (FLAG_SECURE) عن هذه الشاشة
+            // لأنها شاشة خدمات عامة اعتيادية — الحماية باقية في الشاشات الحساسة
+            // (شاشة القفل أدناه، الدخول في MainActivity، ورمز التحقق في OtpActivity).
 
             mPrefs = SecurePrefs.get(this, PREFS_NAME);
             mSpUserData = getSharedPreferences("userData", MODE_PRIVATE);
@@ -223,7 +222,7 @@ public class GuestServicesActivity extends AppCompatActivity {
             }
 
             mAuth = FirebaseAuth.getInstance();
-            mRoot = FirebaseDatabase.getInstance(DB_URL).getReference();
+            mRoot = FirebaseDatabase.getInstance(SecretUrls.firebaseDbUrl(this)).getReference();
 
             mLoading = ensureOverlay(R.id.layoutLoadingOverlay, R.layout.layout_loading_overlay);
             mAuthOverlay = ensureOverlay(R.id.layoutAuthOverlay, R.layout.layout_auth_overlay);
@@ -238,6 +237,7 @@ public class GuestServicesActivity extends AppCompatActivity {
 
             applyTheme();
             bindActions();
+            setupServicesRail();
             setLoading(false);
             mReady = true;
         } catch (Throwable t) {
@@ -321,6 +321,14 @@ public class GuestServicesActivity extends AppCompatActivity {
     }
 
     private void resumeNormal() {
+        // المرحلة الثالثة: فحص الإنترنت قبل أي نداء — عند عدم توفره تُفتح شاشة
+        // عدم الإنترنت مباشرة، بلا أخطاء خادم وبلا إرجاع لشاشة المعرف السري
+        // وبلا أي استهلاك لخطة Firebase المجانية.
+        if (!isOnline()) {
+            showAuthOverlay(false);
+            openNoInternet();
+            return;
+        }
         String id = savedId();
         if (id.isEmpty()) {
             showAuthOverlay(true);
@@ -369,8 +377,8 @@ public class GuestServicesActivity extends AppCompatActivity {
 
         int[] inactive = {
                 R.id.tile1, R.id.tile3, R.id.tile4, R.id.tile5, R.id.tile6,
-                R.id.tile7, R.id.tile8, R.id.icon1, R.id.icon3, R.id.icon4, R.id.icon5,
-                R.id.icon6, R.id.icon7, R.id.icon8
+                R.id.tile7, R.id.tile8, R.id.tile9, R.id.icon1, R.id.icon3, R.id.icon4, R.id.icon5,
+                R.id.icon6, R.id.icon7, R.id.icon8, R.id.icon9
         };
         for (int id : inactive) {
             View v = findViewById(id);
@@ -416,11 +424,176 @@ public class GuestServicesActivity extends AppCompatActivity {
         sizeView(R.id.icon6, 56);
         sizeView(R.id.icon7, 56);
         sizeView(R.id.icon8, 56);
+        sizeView(R.id.icon9, 56);
         sizeView(R.id.ivBell, 42);
         sizeView(R.id.ivSettings, 42);
         sizeView(R.id.ivAbsherLogo, 64);
         sizeView(R.id.ivEmblem, 64);
         sizeView(R.id.ivFooterIcon, 22);
+    }
+
+    // ============================================================================
+    // المرحلة الثالثة: حركة بطاقات "الخدمات العامة" + "عرض الكل"
+    // ============================================================================
+
+    private static final String[] SERVICE_TITLES = {
+            "إدارة الهوية الرقمية",
+            "خدمات التوثق",
+            "أبشر سفر للزوار",
+            "عرض الوثائق الرقمية",
+            "وثيقة الزائر الرقمية",
+            "مواعيد الأحوال المدنية",
+            "مواعيد الجوازات",
+            "مواقع تفعيل أبشر",
+            "موثق أبشر"
+    };
+
+    private static final int[] SERVICE_ICONS = {
+            R.drawable.ic_user_green,
+            R.drawable.vgv_1,
+            R.drawable.pp66_27,
+            R.drawable.ic_qr_green,
+            R.drawable.ic_card1,
+            R.drawable.timeprogress,
+            R.drawable.timeprogress,
+            R.drawable.absherlocation,
+            R.drawable.apsherverify
+    };
+
+    /**
+     * ضبط حركة البطاقات (طلب المستخدم): تبقى ثابتة عند التمرير من اليمين لليسار
+     * وتتحرك من اليسار لليمين. التنفيذ: ميكانيكا تمرير حتمية (LTR) مع تثبيت
+     * المرساة عند الحافة اليمنى (بداية المحتوى في RTL): السحب من اليمين لليسار
+     * يصطدم بالمرساة فتبقى البطاقات ثابتة، والسحب من اليسار لليمين يحركها.
+     * لا اعتماد على سلوك RTL المتقلب بين إصدارات أندرويد.
+     */
+    private void setupServicesRail() {
+        View railView = findViewById(R.id.hsServices);
+        if (railView instanceof HorizontalScrollView) {
+            final HorizontalScrollView rail = (HorizontalScrollView) railView;
+            rail.setOverScrollMode(View.OVER_SCROLL_NEVER);
+            rail.setHorizontalScrollBarEnabled(false);
+            rail.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            View container = findViewById(R.id.servicesContainer);
+            if (container != null) {
+                container.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            }
+            rail.post(new Runnable() {
+                @Override
+                public void run() {
+                    anchorServicesRail(rail);
+                }
+            });
+            rail.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
+                public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                           int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                    anchorServicesRail(rail);
+                }
+            });
+        }
+        View showAll = findViewById(R.id.tvShowAll);
+        if (showAll != null) {
+            showAll.setClickable(true);
+            showAll.setFocusable(true);
+            showAll.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (!isDebounced()) toggleShowAllServices();
+                }
+            });
+        }
+    }
+
+    /** تثبيت المرساة: أقصى تمرير = الحافة اليمنى = بداية المحتوى. */
+    private void anchorServicesRail(HorizontalScrollView rail) {
+        if (rail == null) return;
+        View child = rail.getChildAt(0);
+        if (child == null) return;
+        int target = child.getWidth() - rail.getWidth();
+        if (target < 0) target = 0;
+        rail.scrollTo(target, 0);
+    }
+
+    /** "عرض الكل": إظهار البطاقات التسع كاملة في قائمة رأسية (والطي بـ"عرض أقل"). */
+    private void toggleShowAllServices() {
+        View railView = findViewById(R.id.hsServices);
+        TextView toggle = findViewById(R.id.tvShowAll);
+        if (railView == null) return;
+        if (!mShowAllExpanded) {
+            ViewGroup parent = (ViewGroup) railView.getParent();
+            if (parent == null) return;
+            if (mExpandedServicesList != null) {
+                try {
+                    parent.removeView(mExpandedServicesList);
+                } catch (Throwable ignored) {
+                }
+                mExpandedServicesList = null;
+            }
+            mExpandedServicesList = buildExpandedServicesList();
+            int index = parent.indexOfChild(railView);
+            parent.addView(mExpandedServicesList, index + 1);
+            railView.setVisibility(View.GONE);
+            if (toggle != null) toggle.setText(R.string.show_less);
+            mShowAllExpanded = true;
+        } else {
+            if (mExpandedServicesList != null) {
+                mExpandedServicesList.setVisibility(View.GONE);
+            }
+            railView.setVisibility(View.VISIBLE);
+            if (railView instanceof HorizontalScrollView) {
+                final HorizontalScrollView rail = (HorizontalScrollView) railView;
+                rail.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        anchorServicesRail(rail);
+                    }
+                });
+            }
+            if (toggle != null) toggle.setText(R.string.show_all);
+            mShowAllExpanded = false;
+        }
+    }
+
+    private LinearLayout buildExpandedServicesList() {
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        list.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+        list.setPadding(dp(16), 0, dp(16), dp(10));
+        for (int i = 0; i < SERVICE_TITLES.length; i++) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(64));
+            rowLp.bottomMargin = dp(10);
+            row.setLayoutParams(rowLp);
+            row.setPadding(dp(14), 0, dp(14), 0);
+            setRounded(row, pick(LIGHT_CARD_BG, DARK_CARD_BG), pick(LIGHT_STROKE, DARK_STROKE), 12);
+
+            ImageView icon = new ImageView(this);
+            icon.setImageResource(SERVICE_ICONS[i]);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(40), dp(40));
+            iconLp.setMargins(dp(14), 0, 0, 0);
+            icon.setLayoutParams(iconLp);
+
+            TextView label = new TextView(this);
+            label.setText(SERVICE_TITLES[i]);
+            label.setTextSize(15);
+            label.setTextColor(pick(LIGHT_TEXT, DARK_TEXT));
+            LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            label.setLayoutParams(labelLp);
+
+            row.addView(icon);
+            row.addView(label);
+            list.addView(row);
+        }
+        return list;
     }
 
     private void onLogin() {
@@ -522,8 +695,16 @@ public class GuestServicesActivity extends AppCompatActivity {
 
     private void openNoInternet() {
         release();
-        startActivity(new Intent(this, NoInternetActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        NetworkGuard guard = NetworkGuard.getInstance();
+        if (guard != null) {
+            guard.showNoInternetFrom(this);
+            return;
+        }
+        try {
+            startActivity(new Intent(this, NoInternetActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        } catch (Throwable ignored) {
+        }
     }
 
     private void openDocs() {
@@ -613,6 +794,43 @@ public class GuestServicesActivity extends AppCompatActivity {
         mSilent = silent;
         mInlineAuthVerify = inlineAuth;
         final int req = ++mReq;
+
+        // الوضع الخادمي (قواعد صارمة): قبل الدخول لا يملك العميل صلاحية قراءة
+        // userData مباشرة — التحقق من وجود المعرف وحالته يتم عبر الخادم/Worker.
+        if (ServerGate.isConfigured(this) && !hasServerSessionFor(id)) {
+            if (inlineAuth) {
+                setAuthVerifying(true);
+            } else if (!silent) {
+                showAuthOverlay(false);
+                setLoading(true);
+            }
+            ServerGate.checkId(this, id, new ServerGate.IdCallback() {
+                @Override
+                public void onResult(boolean exists, boolean banned, boolean available) {
+                    if (!isCurrent(req)) return;
+                    release();
+                    if (!available) {
+                        if (!silent) {
+                            if (!inlineAuth) showAuthOverlay(true);
+                            toast(vaultText("err_network", EncryptedStrings.ERR_NETWORK));
+                        }
+                        return;
+                    }
+                    if (banned) {
+                        lockOut(id, true);
+                        return;
+                    }
+                    if (!exists) {
+                        if (!silent) showAuthOverlay(true);
+                        toast(vaultText("err_not_found", EncryptedStrings.ERR_NOT_FOUND));
+                        return;
+                    }
+                    if (onOk != null) onOk.run();
+                }
+            });
+            return;
+        }
+
         startTimeout(req);
 
         if (inlineAuth) {
@@ -658,6 +876,16 @@ public class GuestServicesActivity extends AppCompatActivity {
                         });
             }
         });
+    }
+
+    /** هل توجد جلسة Firebase موثقة لهذا المعرف (توكن الخادم)؟ */
+    private boolean hasServerSessionFor(String id) {
+        try {
+            FirebaseUser current = mAuth != null ? mAuth.getCurrentUser() : null;
+            return current != null && id != null && id.equals(current.getUid());
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private interface ReadyCallback {
@@ -931,9 +1159,11 @@ public class GuestServicesActivity extends AppCompatActivity {
 
         TextView title = new TextView(this);
         mPinTitleView = title;
+        // المرحلة الثالثة: تثبيت النص المطلوب "إدخال كلمة مرور شاشة القفل" مع
+        // الإبقاء على شكل الدوائر الست كما هو
         title.setText(PinManager.hasPin(this)
-                ? "أدخل رمز الحماية"
-                : "أنشئ رمز حماية جديد (6 أرقام)");
+                ? getString(R.string.lock_screen_title)
+                : getString(R.string.pin_create_title));
         title.setTextSize(17);
         title.setTypeface(null, Typeface.BOLD);
         title.setTextColor(pick(LIGHT_TEXT, DARK_TEXT));
@@ -1063,6 +1293,10 @@ public class GuestServicesActivity extends AppCompatActivity {
             toast(vaultText("err_pin_locked", EncryptedStrings.ERR_PIN_LOCKED));
         } else if (result == PinManager.RESULT_NOT_SET) {
             handlePinSetup(cleanEntered);
+        } else if (result == PinManager.RESULT_TAMPERED) {
+            // رصد عبث في مخزن الرمز: يُمسح ويُطلب إنشاء رمز جديد
+            toast(getString(R.string.pin_tampered));
+            if (mPinInput != null) mPinInput.setText("");
         } else {
             toast(vaultText("err_denied", EncryptedStrings.ERR_DENIED));
             if (mPinInput != null) mPinInput.setText("");
@@ -1081,7 +1315,7 @@ public class GuestServicesActivity extends AppCompatActivity {
         if (mPinSetupStage == 0) {
             mPinSetupFirst = entered;
             mPinSetupStage = 1;
-            if (mPinTitleView != null) mPinTitleView.setText("أعد إدخال الرمز للتأكيد");
+            if (mPinTitleView != null) mPinTitleView.setText(getString(R.string.pin_confirm_title));
             if (mPinInput != null) mPinInput.setText("");
             return;
         }
@@ -1095,7 +1329,7 @@ public class GuestServicesActivity extends AppCompatActivity {
             toast("الرمزان غير متطابقين، حاول من جديد");
             mPinSetupStage = 0;
             mPinSetupFirst = null;
-            if (mPinTitleView != null) mPinTitleView.setText("أنشئ رمز حماية جديد (6 أرقام)");
+            if (mPinTitleView != null) mPinTitleView.setText(getString(R.string.pin_create_title));
             if (mPinInput != null) mPinInput.setText("");
         }
     }
@@ -1245,7 +1479,7 @@ public class GuestServicesActivity extends AppCompatActivity {
 
         int[] tiles = {
                 R.id.tile1, R.id.tile2, R.id.tile3, R.id.tile4,
-                R.id.tile5, R.id.tile6, R.id.tile7, R.id.tile8
+                R.id.tile5, R.id.tile6, R.id.tile7, R.id.tile8, R.id.tile9
         };
         for (int id : tiles) {
             setRounded(findViewById(id), pick(LIGHT_CARD_BG, DARK_CARD_BG), pick(LIGHT_STROKE, DARK_STROKE), 12);
@@ -1253,7 +1487,7 @@ public class GuestServicesActivity extends AppCompatActivity {
 
         int[] primary = {
                 R.id.tvPublicServices, R.id.text1, R.id.text2, R.id.text3, R.id.text4,
-                R.id.text5, R.id.text6, R.id.text7, R.id.text8
+                R.id.text5, R.id.text6, R.id.text7, R.id.text8, R.id.text9
         };
         for (int id : primary) setTextColorById(id, text);
         setTextColorById(R.id.tvShowAll, text2);

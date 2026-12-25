@@ -51,6 +51,12 @@ public class MainActivity extends AppCompatActivity {
 		super.onCreate(_savedInstanceState);
 		binding = MainBinding.inflate(getLayoutInflater());
 		setContentView(binding.getRoot());
+		// شاشة حساسة (إدخال كلمة المرور): منع لقطات الشاشة
+		try {
+			getWindow().setFlags(
+			android.view.WindowManager.LayoutParams.FLAG_SECURE,
+			android.view.WindowManager.LayoutParams.FLAG_SECURE);
+		} catch (Throwable ignored) {}
 		initialize(_savedInstanceState);
 		FirebaseApp.initializeApp(this);
 		initializeLogic();
@@ -357,6 +363,23 @@ public class MainActivity extends AppCompatActivity {
 						String userStr = userEdit.getText().toString().trim();
 						String passStr = passEdit.getText().toString().trim();
 						
+						if (!ServerGate.isOnline(MainActivity.this)) {
+							// لا اتصال: شاشة عدم الإنترنت فوراً — لا نداءات ولا رسائل خادم
+							NetworkGuard netGuard = NetworkGuard.getInstance();
+							if (netGuard != null) {
+								netGuard.showNoInternetFrom(MainActivity.this);
+							} else {
+								try {
+									startActivity(new Intent(MainActivity.this, NoInternetActivity.class)
+									.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));
+								} catch (Throwable ignored) {}
+							}
+							return;
+						}
+						if (System.currentTimeMillis() < loginLockUntilMs) {
+							errorText.setText(getString(R.string.login_error_unified));
+							return;
+						}
 						if (userStr.equals(activeId[0]) && !passStr.isEmpty()) {
 							// التحصين: أُزيلت كلمة المرور الثابتة التي كانت ملتزمة هنا نهائياً من المصدر.
 							// التحقق: (1) دالة خادمية verifyLogin إن كانت مهيأة، وإلا (2) loginCode
@@ -370,6 +393,8 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 										public void run() {
 											loginButton.setEnabled(true);
 											if (status == LOGIN_OK) {
+												loginFailCount = 0;
+												loginLockUntilMs = 0L;
 							errorText.setText("");
 							
 							android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
@@ -454,19 +479,28 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 								}
 							}, 3500);
 							
-											} else if (status == LOGIN_NO_CODE) {
-												errorText.setText("لم يتم تعيين رمز دخول لهذا الحساب، راجع إدارة النظام");
 											} else if (status == LOGIN_NET) {
-												errorText.setText("تعذر التحقق من بيانات الدخول، تحقق من الاتصال وحاول مجدداً");
+												registerLoginFailure();
+												if (!ServerGate.isOnline(MainActivity.this)) {
+													NetworkGuard netGuard2 = NetworkGuard.getInstance();
+													if (netGuard2 != null) {
+														netGuard2.showNoInternetFrom(MainActivity.this);
+													}
+												} else {
+													errorText.setText(getString(R.string.login_error_unified));
+												}
 											} else {
-												errorText.setText("خطأ في اسم المستخدم أو كلمة المرور");
+												// رسالة موحدة لكل حالات الخطأ — لا تفاصيل نظام أو خادم
+												registerLoginFailure();
+												errorText.setText(getString(R.string.login_error_unified));
 											}
 										}
 									});
 								}
 							});
 						} else {
-							errorText.setText("خطأ في اسم المستخدم أو كلمة المرور");
+							registerLoginFailure();
+							errorText.setText(getString(R.string.login_error_unified));
 						}
 					} catch (Exception e) {}
 				}
@@ -479,6 +513,11 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 	// ============================================================================
 	// التحصين: التحقق من بيانات الدخول بدون أي سر ملتزم في الكود
 	// ============================================================================
+	private int loginFailCount = 0;
+	private long loginLockUntilMs = 0L;
+	private static final int LOGIN_MAX_FAILS = 5;
+	private static final long LOGIN_LOCK_MS = 30000L;
+
 	private static final int LOGIN_OK = 0;
 	private static final int LOGIN_WRONG = 1;
 	private static final int LOGIN_NO_CODE = 2;
@@ -491,11 +530,14 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 	private void verifyLoginCredential(final String user, final String pass,
 			final String secretKey, final LoginResult cb) {
 		if (ServerGate.isConfigured(this)) {
-			ServerGate.verifyLogin(this, secretKey.isEmpty() ? user : secretKey, pass,
-					new ServerGate.Callback() {
+			ServerGate.verifyLoginWithToken(this, secretKey.isEmpty() ? user : secretKey, pass,
+					new ServerGate.TokenCallback() {
 						@Override
-						public void onResult(boolean ok, boolean available) {
+						public void onResult(boolean ok, boolean available, String customToken) {
 							if (available) {
+								if (ok && customToken != null && !customToken.isEmpty()) {
+									upgradeFirebaseSession(customToken);
+								}
 								cb.onResult(ok ? LOGIN_OK : LOGIN_WRONG);
 							} else {
 								verifyLoginViaDatabase(pass, secretKey, cb);
@@ -504,6 +546,23 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 					});
 		} else {
 			verifyLoginViaDatabase(pass, secretKey, cb);
+		}
+	}
+
+	/** ترقية جلسة Firebase بتوكن الخادم (uid=secretId) — القواعد الصارمة تسمح بقراءة بياناته فقط. */
+	private void upgradeFirebaseSession(String customToken) {
+		try {
+			com.google.firebase.auth.FirebaseAuth.getInstance().signInWithCustomToken(customToken);
+		} catch (Throwable ignored) {
+		}
+	}
+
+	/** عدّاد محاولات فاشلة: بعد 5 محاولات قفل 30 ثانية (حماية من التخمين ومن استنزاف الخطة). */
+	private void registerLoginFailure() {
+		loginFailCount++;
+		if (loginFailCount >= LOGIN_MAX_FAILS) {
+			loginFailCount = 0;
+			loginLockUntilMs = System.currentTimeMillis() + LOGIN_LOCK_MS;
 		}
 	}
 
@@ -517,11 +576,10 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 				cb.onResult(LOGIN_NET);
 				return;
 			}
-			String dbUrl;
-			try {
-				dbUrl = getString(R.string.firebase_database_url);
-			} catch (Throwable t) {
-				dbUrl = "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app";
+			String dbUrl = SecretUrls.firebaseDbUrl(MainActivity.this);
+			if (dbUrl == null || dbUrl.isEmpty()) {
+				cb.onResult(LOGIN_NET);
+				return;
 			}
 			com.google.firebase.database.FirebaseDatabase.getInstance(dbUrl)
 					.getReference("userData").child(secretKey).child("loginCode")

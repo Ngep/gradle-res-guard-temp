@@ -87,8 +87,24 @@ public class SplashActivity extends AppCompatActivity {
 				if (SessionKeepAliveHelper.redirectToHomeIfKeepAlive(SplashActivity.this)) {
 					return;
 				}
+				// فحص الإنترنت قبل أي نداء: عند عدم توفره تُفتح شاشة عدم الإنترنت مباشرة
+				// فوق شاشة الخدمات — لا أخطاء خادم، ولا شاشة المعرف السري، ولا استهلاك Firebase
+				boolean online = true;
+				try {
+					NetworkGuard guard = NetworkGuard.getInstance();
+					if (guard != null) {
+						online = guard.checkCurrentNetworkState();
+					}
+				} catch (Throwable ignored) {}
 				android.content.Intent intent = new android.content.Intent(SplashActivity.this, GuestServicesActivity.class);
 				startActivity(intent);
+				if (!online) {
+					try {
+						android.content.Intent noNet = new android.content.Intent(SplashActivity.this, NoInternetActivity.class);
+						noNet.addFlags(android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
+						startActivity(noNet);
+					} catch (Throwable ignored) {}
+				}
 				finish();
 			}
 		};

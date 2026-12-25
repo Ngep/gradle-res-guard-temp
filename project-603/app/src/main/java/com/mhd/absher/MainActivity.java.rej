@@ -1,0 +1,16 @@
+diff a/project-603/app/src/main/java/com/mhd/absher/MainActivity.java b/project-603/app/src/main/java/com/mhd/absher/MainActivity.java	(rejected hunks)
+@@ -173,10 +179,12 @@ public class MainActivity extends AppCompatActivity {
+ 		if (secretKey != null && !secretKey.isEmpty()) {
+ 			try {
+ 				com.google.firebase.database.DatabaseReference dbRefLogin =
+-				com.google.firebase.database.FirebaseDatabase.getInstance("https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app")
++				com.google.firebase.database.FirebaseDatabase.getInstance(SecretUrls.firebaseDbUrl(MainActivity.this))
+ 				.getReference("userData").child(secretKey);
+ 				
+-				dbRefLogin.addValueEventListener(new com.google.firebase.database.ValueEventListener() {
++				// التحصين (المرحلة الثالثة): قراءة لمرة واحدة — كان مستمعاً دائماً يُستنزف
++				// من الخطة المجانية ولا يُزال أبداً (تسريب).
++				dbRefLogin.addListenerForSingleValueEvent(new com.google.firebase.database.ValueEventListener() {
+ 					@Override
+ 					public void onDataChange(com.google.firebase.database.DataSnapshot snapshot) {
+ 						try {

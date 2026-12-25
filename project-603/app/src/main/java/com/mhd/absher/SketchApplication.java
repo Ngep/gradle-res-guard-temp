@@ -38,8 +38,27 @@ public class SketchApplication extends Application {
         // نكمل بدل الانهيار — الشاشات تعالج غياب Firebase برسائل مضبوطة.
         try {
             com.google.firebase.FirebaseApp.initializeApp(this);
+            // المرحلة الثالثة: تفعيل ذاكرة Firebase المحلية (قراءات أقل من الخطة
+            // المجانية + عمل أفضل دون إنترنت) وخفض ضجيج السجلات.
+            try {
+                com.google.firebase.database.FirebaseDatabase.getInstance().setPersistenceEnabled(true);
+            } catch (Throwable ignored) {
+            }
+            try {
+                com.google.firebase.database.FirebaseDatabase.getInstance()
+                        .setLogLevel(com.google.firebase.database.Logger.Level.WARNING);
+            } catch (Throwable ignored) {
+            }
         } catch (Throwable t) {
             Log.e(TAG, "Firebase init failed; continuing without it", t);
+        }
+
+        // المرحلة الثالثة: تهيئة حارس الشبكة العام — كانت NetworkGuard.init لا
+        // تُستدعى من أي مكان فكانت حماية "لا إنترنت" العامة معطلة بالكامل.
+        try {
+            NetworkGuard.init(this);
+        } catch (Throwable t) {
+            Log.e(TAG, "NetworkGuard init failed", t);
         }
 
         if (BuildConfig.DEBUG) {

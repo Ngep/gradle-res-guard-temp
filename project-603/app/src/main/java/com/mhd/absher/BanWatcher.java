@@ -14,8 +14,8 @@ import com.google.firebase.database.ValueEventListener;
 /** مراقب حظر لحظي للشاشات المحمية. يسجّل الحظر محلياً ويغلق الشاشة فوراً. */
 public final class BanWatcher {
 
-    private static final String DB_URL =
-            "https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app";
+    // التحصين (المرحلة الثالثة): الرابط يُفك من حمولة معماة (SecretUrls) — لا نص صريح
+    private static final String DB_URL = SecretUrls.firebaseDbUrl(null);
 
     private DatabaseReference mRef;
     private ValueEventListener mListener;

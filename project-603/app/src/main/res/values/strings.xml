@@ -30,4 +30,14 @@
     <string name="support_privacy">سياسة الخصوصية</string>
     <string name="logout_btn">تسجيل الخروج</string>
     <string name="logout_success">تم تسجيل الخروج بنجاح</string>
+
+    <!-- المرحلة الثالثة: رسالة الدخول الموحدة + رسالة OTP + شاشة القفل + الخدمات العامة -->
+    <string name="login_error_unified">خطأ في كلمة المرور أو رقم الهوية.</string>
+    <string name="otp_message_format">يرجى إدخال رمز التحقق الذي تم إرساله إلى جوالك\n ******%1$s برسالة نصية</string>
+    <string name="lock_screen_title">إدخال كلمة مرور شاشة القفل</string>
+    <string name="pin_create_title">إنشاء كلمة مرور شاشة القفل (6 أرقام)</string>
+    <string name="pin_confirm_title">أعد إدخال كلمة المرور للتأكيد</string>
+    <string name="pin_tampered">تم رصد عبث في إعدادات الحماية — أعد إنشاء كلمة مرور شاشة القفل</string>
+    <string name="show_all">عرض الكل</string>
+    <string name="show_less">عرض أقل</string>
 </resources>

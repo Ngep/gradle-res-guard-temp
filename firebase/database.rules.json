@@ -3,28 +3,35 @@
     ".read": false,
     ".write": false,
 
+    "appConfig": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+
     "userData": {
       "$secretId": {
-        ".read": "auth != null && (!root.child('userData').child($secretId).child('isBanned').val() || root.child('userData').child($secretId).child('isBanned').val() == false)",
-        ".write": false,
+        ".read": "auth != null && (auth.token.admin === true || auth.token.secretId === $secretId || auth.uid === $secretId)",
+        ".write": "auth != null && auth.token.admin === true",
 
-        "isBanned": {
-          ".write": false
-        },
         "loginCode": {
           ".read": false,
-          ".write": false
+          ".write": "auth != null && auth.token.admin === true"
         },
         "passwordHash": {
           ".read": false,
-          ".write": false
+          ".write": "auth != null && auth.token.admin === true"
         },
         "pinHash": {
           ".read": false,
-          ".write": false
+          ".write": "auth != null && auth.token.admin === true"
         },
-        "idNumber": {
-          ".write": "auth != null && root.child('bans').child(auth.uid).val() != true && !data.exists()"
+        "isBanned": {
+          ".read": "auth != null && (auth.token.admin === true || auth.token.secretId === $secretId || auth.uid === $secretId)",
+          ".write": "auth != null && auth.token.admin === true"
+        },
+        "phoneLast4": {
+          ".read": "auth != null && (auth.token.admin === true || auth.token.secretId === $secretId || auth.uid === $secretId)",
+          ".write": "auth != null && auth.token.admin === true"
         }
       }
     },
@@ -32,7 +39,7 @@
     "bans": {
       "$uid": {
         ".read": "auth != null && auth.uid == $uid",
-        ".write": false
+        ".write": "auth != null && auth.token.admin === true"
       }
     },
 
