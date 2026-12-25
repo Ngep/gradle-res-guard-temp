@@ -31,21 +31,15 @@ import com.google.firebase.FirebaseApp;
 import java.io.*;
 import java.text.*;
 import java.util.*;
-import java.util.Timer;
-import java.util.TimerTask;
 import java.util.regex.*;
 import org.json.*;
 import pl.droidsonroids.gif.*;
 
 public class MainActivity extends AppCompatActivity {
 	
-	private Timer _timer = new Timer();
-	
 	private MainBinding binding;
 	
 	private Intent in = new Intent();
-	private TimerTask t;
-	
 	@Override
 	protected void onCreate(Bundle _savedInstanceState) {
 		super.onCreate(_savedInstanceState);
@@ -502,7 +496,9 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 							registerLoginFailure();
 							errorText.setText(getString(R.string.login_error_unified));
 						}
-					} catch (Exception e) {}
+					} catch (Exception e) {
+						errorText.setText(getString(R.string.login_error_unified));
+					}
 				}
 			});
 		}
@@ -520,40 +516,53 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 
 	private static final int LOGIN_OK = 0;
 	private static final int LOGIN_WRONG = 1;
-	private static final int LOGIN_NO_CODE = 2;
 	private static final int LOGIN_NET = 3;
 
 	private interface LoginResult {
 		void onResult(int status);
 	}
 
-	private void verifyLoginCredential(final String user, final String pass,
-			final String secretKey, final LoginResult cb) {
-		if (ServerGate.isConfigured(this)) {
-			ServerGate.verifyLoginWithToken(this, secretKey.isEmpty() ? user : secretKey, pass,
+	private void verifyLoginCredential(final String pass, final String secretKey, final LoginResult cb) {
+		if (!ServerGate.isConfigured(this)) {
+			cb.onResult(LOGIN_NET);
+			return;
+		}
+		try {
+			ServerGate.verifyLoginWithToken(this, secretKey, pass,
 					new ServerGate.TokenCallback() {
 						@Override
 						public void onResult(boolean ok, boolean available, String customToken) {
-							if (available) {
-								if (ok && customToken != null && !customToken.isEmpty()) {
-									upgradeFirebaseSession(customToken);
-								}
-								cb.onResult(ok ? LOGIN_OK : LOGIN_WRONG);
+							if (!available) {
+								cb.onResult(LOGIN_NET);
+							} else if (!ok || customToken == null || customToken.isEmpty()) {
+								cb.onResult(LOGIN_WRONG);
 							} else {
-								verifyLoginViaDatabase(pass, secretKey, cb);
+								upgradeFirebaseSession(customToken, secretKey, cb);
 							}
 						}
 					});
-		} else {
-			verifyLoginViaDatabase(pass, secretKey, cb);
+		} catch (Throwable t) {
+			cb.onResult(LOGIN_NET);
 		}
 	}
 
-	/** ترقية جلسة Firebase بتوكن الخادم (uid=secretId) — القواعد الصارمة تسمح بقراءة بياناته فقط. */
-	private void upgradeFirebaseSession(String customToken) {
+	private void upgradeFirebaseSession(final String customToken, final String expectedId,
+			final LoginResult cb) {
 		try {
-			com.google.firebase.auth.FirebaseAuth.getInstance().signInWithCustomToken(customToken);
-		} catch (Throwable ignored) {
+			com.google.firebase.auth.FirebaseAuth.getInstance()
+					.signInWithCustomToken(customToken)
+					.addOnCompleteListener(new com.google.android.gms.tasks.OnCompleteListener<com.google.firebase.auth.AuthResult>() {
+						@Override
+						public void onComplete(@androidx.annotation.NonNull com.google.android.gms.tasks.Task<com.google.firebase.auth.AuthResult> task) {
+							com.google.firebase.auth.FirebaseUser current =
+									com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+							boolean valid = task.isSuccessful() && current != null && !current.isAnonymous()
+									&& expectedId != null && expectedId.equals(current.getUid());
+							cb.onResult(valid ? LOGIN_OK : LOGIN_WRONG);
+						}
+					});
+		} catch (Throwable t) {
+			cb.onResult(LOGIN_WRONG);
 		}
 	}
 
@@ -566,49 +575,4 @@ verifyLoginCredential(userStr, passStr, secretKeyRef[0], new LoginResult() {
 		}
 	}
 
-	private void verifyLoginViaDatabase(final String pass, final String secretKey, final LoginResult cb) {
-		try {
-			if (secretKey == null || secretKey.isEmpty()) {
-				cb.onResult(LOGIN_NO_CODE);
-				return;
-			}
-			if (com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser() == null) {
-				cb.onResult(LOGIN_NET);
-				return;
-			}
-			String dbUrl = SecretUrls.firebaseDbUrl(MainActivity.this);
-			if (dbUrl == null || dbUrl.isEmpty()) {
-				cb.onResult(LOGIN_NET);
-				return;
-			}
-			com.google.firebase.database.FirebaseDatabase.getInstance(dbUrl)
-					.getReference("userData").child(secretKey).child("loginCode")
-					.addListenerForSingleValueEvent(new com.google.firebase.database.ValueEventListener() {
-						@Override
-						public void onDataChange(com.google.firebase.database.DataSnapshot snapshot) {
-							Object v = snapshot.getValue();
-							if (v == null) {
-								cb.onResult(LOGIN_NO_CODE);
-								return;
-							}
-							cb.onResult(constantTimeEquals(pass, String.valueOf(v)) ? LOGIN_OK : LOGIN_WRONG);
-						}
-
-						@Override
-						public void onCancelled(com.google.firebase.database.DatabaseError error) {
-							cb.onResult(LOGIN_NET);
-						}
-					});
-		} catch (Throwable t) {
-			cb.onResult(LOGIN_NET);
-		}
-	}
-
-	private static boolean constantTimeEquals(String a, String b) {
-		if (a == null || b == null) return false;
-		if (a.length() != b.length()) return false;
-		int diff = 0;
-		for (int i = 0; i < a.length(); i++) diff |= a.charAt(i) ^ b.charAt(i);
-		return diff == 0;
-	}
 }

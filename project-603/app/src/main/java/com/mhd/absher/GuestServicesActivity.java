@@ -46,9 +46,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -639,6 +636,7 @@ public class GuestServicesActivity extends AppCompatActivity {
                 hideKeyboard();
                 if (mAuthInput != null) mAuthInput.setText("");
                 showAuthOverlay(false);
+                scheduleNavigation();
             }
         }, false, true);
     }
@@ -713,9 +711,12 @@ public class GuestServicesActivity extends AppCompatActivity {
             return;
         }
         String id = savedId();
-        if (!id.isEmpty()) {
-            syncCompatibilityPrefs(id);
+        if (id.isEmpty() || !hasServerSessionFor(id)) {
+            showAuthOverlay(true);
+            toast(getString(R.string.login_error_unified));
+            return;
         }
+        syncCompatibilityPrefs(id);
         Intent intent = new Intent(this, ActivityHomeActivity.class);
         intent.putExtra("SHOW_DOCS_ONLY", true);
         intent.putExtra("read_only_mode", true);
@@ -764,7 +765,7 @@ public class GuestServicesActivity extends AppCompatActivity {
         showAuthOverlay(false);
         setLoading(true);
 
-        ensureSignedIn(req, new ReadyCallback() {
+        ensureSignedIn(req, id, new ReadyCallback() {
             @Override
             public void onReady() {
                 checkUserAndBanReadOnly(req, id, new ReadyCallback() {
@@ -822,7 +823,7 @@ public class GuestServicesActivity extends AppCompatActivity {
                     }
                     if (!exists) {
                         if (!silent) showAuthOverlay(true);
-                        toast(vaultText("err_not_found", EncryptedStrings.ERR_NOT_FOUND));
+                        toast(getString(R.string.login_error_unified));
                         return;
                     }
                     if (onOk != null) onOk.run();
@@ -840,7 +841,7 @@ public class GuestServicesActivity extends AppCompatActivity {
             setLoading(true);
         }
 
-        ensureSignedIn(req, new ReadyCallback() {
+        ensureSignedIn(req, id, new ReadyCallback() {
             @Override
             public void onReady() {
                 if (mRoot == null) {
@@ -882,7 +883,7 @@ public class GuestServicesActivity extends AppCompatActivity {
     private boolean hasServerSessionFor(String id) {
         try {
             FirebaseUser current = mAuth != null ? mAuth.getCurrentUser() : null;
-            return current != null && id != null && id.equals(current.getUid());
+            return current != null && !current.isAnonymous() && id != null && id.equals(current.getUid());
         } catch (Throwable t) {
             return false;
         }
@@ -892,28 +893,17 @@ public class GuestServicesActivity extends AppCompatActivity {
         void onReady();
     }
 
-    private void ensureSignedIn(final int req, final ReadyCallback next) {
+    private void ensureSignedIn(final int req, final String id, final ReadyCallback next) {
         if (mAuth == null) {
-            settle(req, NETWORK, null, null);
+            settle(req, NETWORK, id, null);
             return;
         }
         FirebaseUser current = mAuth.getCurrentUser();
-        if (current != null) {
+        if (current != null && !current.isAnonymous() && id != null && id.equals(current.getUid())) {
             next.onReady();
             return;
         }
-        mAuth.signInAnonymously().addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-            @Override
-            public void onComplete(@NonNull Task<AuthResult> task) {
-                if (!isCurrent(req)) return;
-                if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
-                    next.onReady();
-                } else {
-                    Log.w(TAG, "anonymous sign-in failed", task.getException());
-                    settle(req, NETWORK, null, null);
-                }
-            }
-        });
+        settle(req, DENIED, id, null);
     }
 
     private void checkUserAndBanReadOnly(final int req, final String id, final ReadyCallback onClear) {
@@ -1052,10 +1042,10 @@ public class GuestServicesActivity extends AppCompatActivity {
         }
         if (code == NOT_FOUND) {
             if (!mSilent) showAuthOverlay(true);
-            toast(vaultText("err_not_found", EncryptedStrings.ERR_NOT_FOUND));
+            toast(getString(R.string.login_error_unified));
         } else if (code == DENIED) {
             if (!mSilent) showAuthOverlay(true);
-            toast(vaultText("err_denied", EncryptedStrings.ERR_DENIED));
+            toast(getString(R.string.login_error_unified));
         } else if (!mSilent) {
             if (!inlineAuth) showAuthOverlay(true);
             toast(vaultText("err_network", EncryptedStrings.ERR_NETWORK));
@@ -1275,11 +1265,11 @@ public class GuestServicesActivity extends AppCompatActivity {
                     public void onResult(boolean ok, boolean available) {
                         if (!isAlive()) return;
                         setLoading(false);
-                        if (ok || !available) {
+                        if (ok && available) {
                             dismissPinDialog();
                             openDocs();
                         } else {
-                            toast(vaultText("err_denied", EncryptedStrings.ERR_DENIED));
+                            toast(getString(R.string.login_error_unified));
                             if (mPinInput != null) mPinInput.setText("");
                         }
                     }
