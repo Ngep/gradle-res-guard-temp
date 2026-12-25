@@ -46,7 +46,7 @@ public class SketchApplication extends Application {
             }
             try {
                 com.google.firebase.database.FirebaseDatabase.getInstance()
-                        .setLogLevel(com.google.firebase.database.Logger.Level.WARNING);
+                        .setLogLevel(com.google.firebase.database.Logger.Level.WARN);
             } catch (Throwable ignored) {
             }
         } catch (Throwable t) {
