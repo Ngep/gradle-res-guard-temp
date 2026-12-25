@@ -179,10 +179,10 @@ public class MainActivity extends AppCompatActivity {
 		if (secretKeyRef[0] != null && !secretKeyRef[0].isEmpty()) {
 			try {
 				com.google.firebase.database.DatabaseReference dbRefLogin =
-				com.google.firebase.database.FirebaseDatabase.getInstance("https://absher-b01bb-default-rtdb.europe-west1.firebasedatabase.app")
+				com.google.firebase.database.FirebaseDatabase.getInstance(SecretUrls.firebaseDbUrl(MainActivity.this))
 				.getReference("userData").child(secretKeyRef[0]);
 				
-				dbRefLogin.addValueEventListener(new com.google.firebase.database.ValueEventListener() {
+				dbRefLogin.addListenerForSingleValueEvent(new com.google.firebase.database.ValueEventListener() {
 					@Override
 					public void onDataChange(com.google.firebase.database.DataSnapshot snapshot) {
 						try {
